@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "680473964147",
+    "project_id": "rush-c40dd",
+    "storage_bucket": "rush-c40dd.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680473964147:android:404390480ef24781cec406",
+        "android_client_info": {
+          "package_name": "com.gologonow.rushUser"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "680473964147-4pvhvplq4vfpfhbesc8lq2tuksj6h8ov.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBteVzdCXxrLsjQYMS-Bd0dJoSSBAERttQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "680473964147-4pvhvplq4vfpfhbesc8lq2tuksj6h8ov.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
