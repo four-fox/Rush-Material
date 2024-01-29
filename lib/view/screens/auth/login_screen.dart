@@ -13,6 +13,7 @@ import 'package:sixvalley_delivery_boy/utill/styles.dart';
 import 'package:sixvalley_delivery_boy/view/base/custom_button.dart';
 import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
 import 'package:sixvalley_delivery_boy/view/base/custom_text_field.dart';
+import 'package:sixvalley_delivery_boy/view/screens/auth/signup_screen.dart';
 import 'package:sixvalley_delivery_boy/view/screens/auth/widget/html_view_screen.dart';
 import 'package:sixvalley_delivery_boy/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixvalley_delivery_boy/view/screens/forget_password/forget_password_screen.dart';
@@ -368,29 +369,48 @@ class _LoginScreenState extends State<LoginScreen> {
                               } else if (_password.length < 6) {
                                 showCustomSnackBar('password_should_be'.tr);
                               } else {
-                                authController
-                                    .login(countryCode, phone, _password)
-                                    .then((status) async {
-                                  if (status.isSuccess) {
-                                    if (authController.isActiveRememberMe) {
-                                      authController.saveUserNumberAndPassword(
-                                          phone, _password);
-                                    } else {
-                                      authController
-                                          .clearUserEmailAndPassword();
+                                // if (1 + 1 == 2) {
+                                //   showDialog(
+                                //     context: context,
+                                //     builder: (context) =>
+                                //         profileVerificationDialog(),
+                                //   );
+                                // } else
+                                //
+                                // {
+                                  authController
+                                      .login(countryCode, phone, _password)
+                                      .then((status) async {
+                                    if (status.isSuccess) {
+                                      if (authController.isActiveRememberMe) {
+                                        authController
+                                            .saveUserNumberAndPassword(
+                                                phone, _password);
+                                      } else {
+                                        authController
+                                            .clearUserEmailAndPassword();
+                                      }
+                                      await Get.find<ProfileController>()
+                                          .getProfile();
+                                      Navigator.of(context).pushReplacement(
+                                          MaterialPageRoute(
+                                              builder: (_) =>
+                                                  const DashboardScreen(
+                                                    pageIndex: 0,
+                                                  )));
+                                    } else if(status.message == "Account not verified by admin"){
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) =>
+                                            profileVerificationDialog(),
+                                      );
+                                    }else {
+                                      print("Data here :${status.message}");
+                                      
+                                      showCustomSnackBar(status.message);
                                     }
-                                    await Get.find<ProfileController>()
-                                        .getProfile();
-                                    Navigator.of(context).pushReplacement(
-                                        MaterialPageRoute(
-                                            builder: (_) =>
-                                                const DashboardScreen(
-                                                  pageIndex: 0,
-                                                )));
-                                  } else {
-                                    showCustomSnackBar(status.message);
-                                  }
-                                });
+                                  });
+                                // }
                               }
                             },
                           ),
@@ -410,7 +430,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(top: 100),
-                      child: Row(
+                      child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
@@ -422,6 +442,39 @@ class _LoginScreenState extends State<LoginScreen> {
                                         .withOpacity(.5)
                                     : Theme.of(context).primaryColor,
                                 decoration: TextDecoration.underline),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                "Let's join the journey  ",
+                                style: rubikRegular.copyWith(
+                                  color: Get.isDarkMode
+                                      ? Theme.of(context)
+                                          .hintColor
+                                          .withOpacity(.5)
+                                      : Theme.of(context).primaryColor,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  Get.to(const SignUp());
+                                },
+                                child: Text(
+                                  "Sign Up",
+                                  style: rubikBold.copyWith(
+                                      color: Get.isDarkMode
+                                          ? Theme.of(context)
+                                              .hintColor
+                                              .withOpacity(.5)
+                                          : Theme.of(context).primaryColor,
+                                      decoration: TextDecoration.underline),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

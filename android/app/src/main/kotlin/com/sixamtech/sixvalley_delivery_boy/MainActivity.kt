@@ -1,4 +1,4 @@
-package com.sixamtech.delivery
+package com.gologonow.rushDelivery
 
 import io.flutter.embedding.android.FlutterActivity
 

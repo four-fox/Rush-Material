@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 
 class HtmlViewerScreen extends StatelessWidget {
   final bool isPrivacyPolicy;
-  const HtmlViewerScreen({Key? key, required this.isPrivacyPolicy}) : super(key: key);
+  const HtmlViewerScreen({super.key, required this.isPrivacyPolicy});
 
 
   @override

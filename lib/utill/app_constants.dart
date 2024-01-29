@@ -7,10 +7,12 @@ class AppConstants {
   static const String companyName = 'Rush';
   static const String appName = 'Deliveryman';
   static const String polylineMapKey = 'MAP_KEY';
-  static const String baseUri = 'https://rush.gologonow.app';
+  // static const String baseUri = 'https://rush.gologonow.app';
+  static const String baseUri = 'http://18.217.50.199/rush';
   static const String profileUri = '/api/v2/delivery-man/info';
   static const String configUri = '/api/v1/config';
   static const String loginUri = '/api/v2/delivery-man/auth/login';
+  static const String signupUri = '/api/v2/delivery-man/auth/signup';
   static const String notificationUri = '/api/v2/delivery-man/notifications';
   static const String currentOrderUri = '/api/v2/delivery-man/current-orders';
   static const String orderDetailsUri =

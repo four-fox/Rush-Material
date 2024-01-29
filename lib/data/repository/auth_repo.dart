@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:io';
-
+import 'package:dio/dio.dart' as form;
 // import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -19,6 +19,67 @@ class AuthRepo {
       String countryCode, String phone, String password) async {
     return await apiClient.postData(AppConstants.loginUri,
         {"country_code": countryCode, "phone": phone, "password": password});
+  }
+
+  Future<http.StreamedResponse> SignUp(
+      {profilePic,
+      fName,
+      lName,
+      countryCode,
+      phone,
+      email,
+      password,
+      confirmPassword,
+      identityType,
+      List?  identityImages,
+      identityNumber,
+      address}) async {
+
+
+    http.MultipartRequest request = http.MultipartRequest('POST',
+        Uri.parse('${AppConstants.baseUri}${AppConstants.signupUri}'));
+    request.headers.addAll(<String, String>{'Authorization': 'Bearer ${sharedPreferences.getString(AppConstants.token)}'});
+
+    if(identityImages != null){
+      for (int i = 0; i < identityImages.length;i++){
+        File pickedFileIdentity = File(identityImages[i].path);
+        request.files.add(http.MultipartFile(
+            'identity_image[]', pickedFileIdentity.readAsBytes().asStream(), pickedFileIdentity.lengthSync(),
+            filename: pickedFileIdentity.path.split('/').last));
+      }
+    }
+    if (profilePic != null) {
+      File pickedFile = File(profilePic.path);
+      request.files.add(http.MultipartFile(
+          'image', pickedFile.readAsBytes().asStream(), pickedFile.lengthSync(),
+          filename: pickedFile.path.split('/').last));
+    }
+    Map<String, String> _fields = {};
+
+    _fields.addAll(<String, String>{
+      // "image": profilePic,
+      "f_name": fName,
+      "l_name": lName,
+      "country_code": countryCode,
+      "phone": phone,
+      "email": email,
+      "password": password,
+      "confirm_password": confirmPassword,
+      "identity_type": identityType,
+      "address": address
+    });
+
+    request.fields.addAll(_fields);
+    if (kDebugMode) {
+      print('========>$profilePic/${_fields.toString()}');
+    }
+    http.StreamedResponse response = await request.send();
+    return response;
+
+    // return await apiClient.postData(AppConstants.signupUri,
+    //     {
+    //
+    //     });
   }
 
   Future<http.StreamedResponse> updateProfile(UserInfoModel userInfoModel,
