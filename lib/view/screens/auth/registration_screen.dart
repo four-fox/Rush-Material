@@ -139,9 +139,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> with TickerProv
                     }else if(authProvider.passwordController.text.trim() != authProvider.confirmPasswordController.text.trim()){
                       showCustomSnackBar(getTranslated('password_is_mismatch', context), context);
                     }
-                    else if(authProvider.sellerProfileImage == null){
-                      showCustomSnackBar(getTranslated('profile_image_is_required', context), context);
-                    }
+                    // else if(authProvider.sellerProfileImage == null){
+                    //   showCustomSnackBar(getTranslated('profile_image_is_required', context), context);
+                    // }
                     else{
                       _tabController!.animateTo((_tabController!.index + 1) % 2);
                       selectedIndex = _tabController!.index + 1;
@@ -197,12 +197,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> with TickerProv
                           showCustomSnackBar(getTranslated('shop_name_is_required', context), context);
                           }else if(authProvider.shopAddressController.text.trim().isEmpty){
                           showCustomSnackBar(getTranslated('shop_address_is_required', context), context);
-                          }else if(authProvider.shopLogo == null){
-                          showCustomSnackBar(getTranslated('shop_logo_is_required', context), context);
-                          }else if(authProvider.shopBanner == null){
-                          showCustomSnackBar(getTranslated('shop_banner_is_required', context), context);
-                          }else if(authProvider.secondaryBanner == null){
-                            showCustomSnackBar(getTranslated('secondary_banner_is_required', context), context);
+                          // }else if(authProvider.shopLogo == null){
+                          // showCustomSnackBar(getTranslated('shop_logo_is_required', context), context);
+                          // }else if(authProvider.shopBanner == null){
+                          // showCustomSnackBar(getTranslated('shop_banner_is_required', context), context);
+                          // }else if(authProvider.secondaryBanner == null){
+                          //   showCustomSnackBar(getTranslated('secondary_banner_is_required', context), context);
                           }else{
 
                             RegisterModel registerModel =  RegisterModel(

@@ -5,8 +5,8 @@ class AppConstants {
   static const String appName = 'Seller App';
   static const String appVersion = '14.0';
   static const String companyName = 'Rush';
-  // static const String baseUrl = 'https://6valley.6amtech.com';
-  static const String baseUrl = 'https://rush.gologonow.app';
+  // static const String baseUrl = 'https://rush.gologonow.app';
+  static const String baseUrl = 'http://18.217.50.199/rush';
 
   static const String loginUri = '/api/v3/seller/auth/login';
   static const String configUri = '/api/v1/config';
