@@ -49,7 +49,7 @@ class OrderTopSection extends StatelessWidget {
           GestureDetector(
             onTap: (){
               showDialog(context: context, builder: (_){
-                return const ShowOnMapDialog();
+                return  ShowOnMapDialog(lat: double.parse(orderModel!.billingAddressData!.latitude!),lng:double.parse(orderModel!.billingAddressData!.longitude!) ,);
               });
             },
             child: Row(

@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:autocomplete_textfield/autocomplete_textfield.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/foundation.dart';
@@ -13,12 +12,14 @@ import 'package:sixvalley_vendor_app/provider/auth_provider.dart';
 import 'package:sixvalley_vendor_app/provider/shop_provider.dart';
 import 'package:sixvalley_vendor_app/provider/splash_provider.dart';
 import 'package:sixvalley_vendor_app/provider/theme_provider.dart';
+import 'package:sixvalley_vendor_app/utill/color_resources.dart';
 import 'package:sixvalley_vendor_app/utill/dimensions.dart';
 import 'package:sixvalley_vendor_app/utill/images.dart';
 import 'package:sixvalley_vendor_app/utill/styles.dart';
 import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
 import 'package:sixvalley_vendor_app/view/base/custom_button.dart';
 import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
+import 'package:sixvalley_vendor_app/view/base/textfeild/custom_text_feild.dart';
 import 'package:textfield_tags/textfield_tags.dart';
 
 class AddProductSeoScreen extends StatefulWidget {
@@ -110,9 +111,9 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
           tagList.add(_product!.tags![i].tag!);
         }
       }
-
-      _seoTitleController.text = _product!.metaTitle!;
-      _seoDescriptionController.text = _product!.metaDescription ?? '';
+      //
+      // _seoTitleController.text = _product!.metaTitle!;
+      // _seoDescriptionController.text = _product!.metaDescription??'';
       thumbnailImage = _product!.thumbnail;
       metaImage = _product!.metaImage;
       Provider.of<SellerProvider>(context, listen: false).productReturnImage =
@@ -260,12 +261,10 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           const SizedBox(height: Dimensions.paddingSizeSmall),
-
                           Text(getTranslated('tags', context)!,
                               style: robotoRegular.copyWith(
                                   fontSize: Dimensions.fontSizeDefault)),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
-
                           TextFieldTags(
                             textfieldTagsController: _controller,
                             initialTags: (_update && tagList.isNotEmpty)
@@ -380,118 +379,12 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
                               };
                             },
                           ),
-
-                          //
-                          // Row(mainAxisAlignment: MainAxisAlignment.center,
-                          //   children: [
-                          //     Padding(
-                          //       padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                          //       child: Text(getTranslated('product_seo_settings', context)!,
-                          //           style: robotoBold.copyWith(color: ColorResources.getHeadTextColor(context),
-                          //           fontSize: Dimensions.fontSizeExtraLarge)),
-                          //     ),
-                          //   ],
-                          // ),
-                          // const SizedBox(height: Dimensions.paddingSizeSmall),
-                          //
-                          // Text(getTranslated('meta_title', context)!,
-                          //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                          // const SizedBox(height: Dimensions.paddingSizeSmall),
-                          //
-                          //
-                          // CustomTextField(
-                          //   border: true,
-                          //   textInputType: TextInputType.name,
-                          //   focusNode: _seoTitleNode,
-                          //   controller: _seoTitleController,
-                          //   nextNode: _seoDescriptionNode,
-                          //   textInputAction: TextInputAction.next,
-                          //   hintText: getTranslated('meta_title', context),
-                          // ),
-                          // const SizedBox(height: Dimensions.paddingSizeSmall),
-                          //
-                          // Text(getTranslated('meta_description', context)!,
-                          //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                          // const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                          // CustomTextField(
-                          //   isDescription:true,
-                          //   border: true,
-                          //   controller: _seoDescriptionController,
-                          //   focusNode: _seoDescriptionNode,
-                          //   textInputAction: TextInputAction.next,
-                          //   textInputType: TextInputType.multiline,
-                          //   maxLine: 3,
-                          //   hintText: getTranslated('meta_description_hint', context),
-                          //
-                          // ),
-                          // const SizedBox(height: Dimensions.paddingSizeDefault),
-                          //
-                          //
-                          // Text(getTranslated('youtube_video_link', context)!,
-                          //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                          // const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                          // CustomTextField(
-                          //   textInputType: TextInputType.text,
-                          //   controller: _youtubeLinkController,
-                          //   focusNode: _youtubeLinkNode,
-                          //   textInputAction: TextInputAction.done,
-                          //   hintText: 'https://www.youtube.com/embed/HHE7',
-                          //
-                          // ),
-                          // const SizedBox(height: Dimensions.paddingSizeSmall),
-                          //
-                          //
-                          //
-                          // Text(getTranslated('meta_image', context)!,
-                          //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                          // const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                          // Align(alignment: Alignment.center, child: Stack(children: [
-                          //   ClipRRect(
-                          //     borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-                          //     child: resProvider.pickedMeta != null? Image.file(
-                          //       File(resProvider.pickedMeta!.path), width: 150, height: 120, fit: BoxFit.cover,
-                          //     ) :widget.product!=null? FadeInImage.assetNetwork(
-                          //       placeholder: Images.placeholderImage,
-                          //       image: '${Provider.of<SplashProvider>(context).configModel!.
-                          //       baseUrls!.productImageUrl}/meta/${_product!.metaImage ?? ''}',
-                          //       height: 120, width: 150, fit: BoxFit.cover,
-                          //       imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholderImage, height: 120,
-                          //           width: 150, fit: BoxFit.cover),
-                          //     ):Image.asset(Images.placeholderImage, height: 120,
-                          //         width: 150, fit: BoxFit.cover),
-                          //   ),
-                          //   Positioned(
-                          //     bottom: 0, right: 0, top: 0, left: 0,
-                          //     child: InkWell(
-                          //       onTap: () => resProvider.pickImage(false,true, false, null),
-                          //       child: Container(
-                          //         decoration: BoxDecoration(
-                          //           color: Colors.black.withOpacity(0.3),
-                          //           borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-                          //           border: Border.all(width: 1, color: Theme.of(context).primaryColor),
-                          //         ),
-                          //         child: Container(
-                          //           margin: const EdgeInsets.all(25),
-                          //           decoration: BoxDecoration(
-                          //             border: Border.all(width: 2, color: Colors.white),
-                          //             shape: BoxShape.circle,
-                          //           ),
-                          //           child: const Icon(Icons.camera_alt, color: Colors.white),
-                          //         ),
-                          //       ),
-                          //     ),
-                          //   ),
-                          // ])),
-                          //
-                          //
-                          // const SizedBox(height: Dimensions.paddingSizeDefault),
-
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
                           Text(getTranslated('thumbnail', context)!,
                               style: robotoRegular.copyWith(
                                   fontSize: Dimensions.fontSizeDefault)),
                           const SizedBox(
                               height: Dimensions.paddingSizeExtraSmall),
-
                           Align(
                               alignment: Alignment.center,
                               child: Stack(children: [
@@ -560,13 +453,11 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
                                   ),
                                 ),
                               ])),
-
                           const SizedBox(height: Dimensions.paddingSizeDefault),
                           Text(getTranslated('product_image', context)!,
                               style: robotoRegular.copyWith(
                                   fontSize: Dimensions.fontSizeDefault)),
                           const SizedBox(height: Dimensions.paddingSizeDefault),
-
                           if (resProvider.attributeList![0].active &&
                               resProvider.attributeList![0].variants.isNotEmpty)
                             GridView.builder(
@@ -744,7 +635,6 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
                                           ),
                                   );
                                 }),
-
                           GridView.builder(
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
@@ -886,7 +776,6 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
                                         ],
                                       );
                               }),
-
                           const SizedBox(height: 25),
                         ],
                       )
@@ -1072,29 +961,6 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
                           //             .active,
                           //         tagList);
                         } else {
-                          // Provider.of<SellerProvider>(context, listen: false)
-                          //     .addProduct(
-                          //         context,
-                          //         _product!,
-                          //         _addProduct!,
-                          //         Provider.of<SellerProvider>(context,
-                          //                 listen: false)
-                          //             .productReturnImage,
-                          //         Provider.of<SellerProvider>(context,
-                          //                 listen: false)
-                          //             .colorImageObject,
-                          //         thumbnailImage,
-                          //         metaImage,
-                          //         Provider.of<AuthProvider>(context,
-                          //                 listen: false)
-                          //             .getUserToken(),
-                          //         !_update,
-                          //         Provider.of<SellerProvider>(context,
-                          //                 listen: false)
-                          //             .attributeList![0]
-                          //             .active,
-                          //         tagList);
-
                           if (resProvider.pickedLogo != null) {
                             resProvider.addProductImage(
                                 context, resProvider.thumbnail, route);
@@ -1119,28 +985,6 @@ class AddProductSeoScreenState extends State<AddProductSeoScreen> {
                           }
                         }
                       }
-                      // Provider.of<SellerProvider>(context, listen: false)
-                      //     .addProduct(
-                      //         context,
-                      //         _product!,
-                      //         _addProduct!,
-                      //         Provider.of<SellerProvider>(context,
-                      //                 listen: false)
-                      //             .productReturnImage,
-                      //         Provider.of<SellerProvider>(context,
-                      //                 listen: false)
-                      //             .colorImageObject,
-                      //         thumbnailImage,
-                      //         metaImage,
-                      //         Provider.of<AuthProvider>(context, listen: false)
-                      //             .getUserToken(),
-                      //         !_update,
-                      //         Provider.of<SellerProvider>(context,
-                      //                 listen: false)
-                      //             .attributeList![0]
-                      //             .active,
-                      //         tagList);
-
                       if (resProvider.pickedLogo != null) {
                         resProvider.addProductImage(
                             context, resProvider.thumbnail, route);

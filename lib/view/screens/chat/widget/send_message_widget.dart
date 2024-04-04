@@ -66,6 +66,9 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
                     Provider.of<ChatProvider>(context, listen: false).sendMessage(messageBody,  context).then((value){
                       if(value.response!.statusCode ==200){
                         _controller.clear();
+                        // Future.delayed(const Duration(seconds: 2),() {
+                        //   Provider.of<ChatProvider>(context, listen: false).getMessageList(widget.id, 1);
+                        // });
                       }
                     });
 

@@ -576,6 +576,7 @@ class SellerProvider extends ChangeNotifier {
   }
 
   List<String?>? productReturnImage = [];
+  List<String?>? productAddedImages = [];
 
   Future addProductImage(BuildContext context, ImageModel imageForUpload,
       Function callback) async {

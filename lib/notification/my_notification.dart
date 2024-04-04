@@ -149,3 +149,18 @@ Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
     print("onBackground: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

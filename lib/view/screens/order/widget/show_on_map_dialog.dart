@@ -3,9 +3,15 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixvalley_vendor_app/utill/dimensions.dart';
 
 class ShowOnMapDialog extends StatelessWidget {
-  const ShowOnMapDialog({Key? key}) : super(key: key);
+  final num lat;
+  final num lng;
+   ShowOnMapDialog({Key? key,required this.lat,required this.lng}) : super(key: key);
+
 
   @override
+
+
+
   Widget build(BuildContext context) {
 
 
@@ -16,13 +22,18 @@ class ShowOnMapDialog extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-          child: const GoogleMap(
+          child:  GoogleMap(
             mapType: MapType.normal,
             initialCameraPosition: CameraPosition(
-              target: LatLng(23.837472, 90.369573),
+              target: LatLng(lat.toDouble(), lng.toDouble()),
               zoom: 15,
             ),
-
+            markers: {
+              Marker(
+                markerId: MarkerId("location"),
+                position: LatLng(lat.toDouble(), lng.toDouble()),
+              ),
+            },
             zoomControlsEnabled: false,
             compassEnabled: false,
             indoorViewEnabled: true,

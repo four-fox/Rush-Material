@@ -44,6 +44,8 @@ class ProfileProvider with ChangeNotifier {
       _userId = _userInfoModel!.id;
       _profileImage = _userInfoModel!.image;
       responseModel = ResponseModel(true, 'successful');
+
+      print("Seller Info : ${apiResponse.response!.data}");
     } else {
       String? errorMessage;
       if (apiResponse.error is String) {

@@ -17,10 +17,10 @@ class AuthRepo {
   final SharedPreferences? sharedPreferences;
   AuthRepo({required this.dioClient, required this.sharedPreferences});
 
-  Future<ApiResponse> login({String? emailAddress, String? password}) async {
+  Future<ApiResponse> login({fcmToken,String? emailAddress, String? password}) async {
     try {
       Response response = await dioClient!.post(AppConstants.loginUri,
-        data: {"email": emailAddress, "password": password},
+        data: {"email": emailAddress, "password": password,"fcm_token":fcmToken},
       );
       return ApiResponse.withSuccess(response);
     } catch (e) {
@@ -92,12 +92,13 @@ class AuthRepo {
   }
 
   // for  user token
-  Future<void> saveUserToken(String token) async {
+  Future<void> saveUserToken(String token,String userId) async {
     dioClient!.token = token;
     dioClient!.dio!.options.headers = {'Content-Type': 'application/json; charset=UTF-8', 'Authorization': 'Bearer $token'};
 
     try {
       await sharedPreferences!.setString(AppConstants.token, token);
+      await sharedPreferences!.setString(AppConstants.userId, userId);
     } catch (e) {
       rethrow;
     }
@@ -140,7 +141,7 @@ class AuthRepo {
     return await sharedPreferences!.remove(AppConstants.userEmail);
   }
 
-  Future<ApiResponse> registration(XFile? profileImage, XFile? shopLogo, XFile? shopBanner, XFile? secondaryBanner, RegisterModel registerModel) async {
+  Future<ApiResponse> registration(fcmToken,XFile? profileImage, XFile? shopLogo, XFile? shopBanner, XFile? secondaryBanner, RegisterModel registerModel) async {
     http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse('${AppConstants.baseUrl}${AppConstants.registration}'));
     if(profileImage != null) {
       Uint8List list = await profileImage.readAsBytes();
@@ -162,6 +163,7 @@ class AuthRepo {
 
     Map<String, String> fields = {};
     fields.addAll(<String, String>{
+      'fcmToken':fcmToken,
       'f_name': registerModel.fName!,
       'l_name': registerModel.lName!,
       'phone': registerModel.phone!,

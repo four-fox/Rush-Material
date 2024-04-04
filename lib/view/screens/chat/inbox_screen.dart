@@ -14,7 +14,10 @@ import 'package:sixvalley_vendor_app/view/screens/chat/widget/chat_header.dart';
 
 class InboxScreen extends StatefulWidget {
   final bool isBackButtonExist;
-  const InboxScreen({Key? key, this.isBackButtonExist = true,}) : super(key: key);
+  const InboxScreen({
+    Key? key,
+    this.isBackButtonExist = true,
+  }) : super(key: key);
 
   @override
   State<InboxScreen> createState() => _InboxScreenState();
@@ -23,61 +26,91 @@ class InboxScreen extends StatefulWidget {
 class _InboxScreenState extends State<InboxScreen> {
   final ScrollController _scrollController = ScrollController();
 
-@override
+  @override
   void initState() {
-  Provider.of<ChatProvider>(context, listen: false).getChatList(context, 1);
-    super.initState();
-  }
+    Provider.of<ChatProvider>(context, listen: false).getChatList(context, 1);
+    if (Provider.of<ChatProvider>(context, listen: false).socket != null) {
+      Provider.of<ChatProvider>(context, listen: false).soceketOff();
+    }
 
+    Provider.of<ChatProvider>(context, listen: false).socketConnect();
+    super.initState();
+    Future.delayed(const Duration(milliseconds: 2000), () {
+      Provider.of<ChatProvider>(context, listen: false).isChatBoolValue(false);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    Provider.of<ChatProvider>(context, listen: false).isContextValue(context);
     return Scaffold(
       backgroundColor: ColorResources.getIconBg(context),
       appBar: CustomAppBar(title: getTranslated('inbox', context)),
-      body: Consumer<ChatProvider>(builder: (context, chatProvider, child) {
-
-        return Column(children: [
-
-          Container(padding: const EdgeInsets.symmetric(vertical:Dimensions.paddingSizeExtraSmall),
-              child:  const ChatHeader()),
-
-          chatProvider.chatModel != null? (chatProvider.chatModel!.chat != null && chatProvider.chatModel!.chat!.isNotEmpty)?
-          Expanded(
-            child:  RefreshIndicator(
-              onRefresh: () async {
-                chatProvider.getChatList(context,1);
-              },
-              child: Scrollbar(child: SingleChildScrollView(controller: _scrollController,
-                  child: Center(child: SizedBox(width: 1170,
-                      child:  Padding(padding:  const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                        child: PaginatedListView(
-                          reverse: false,
-                          scrollController: _scrollController,
-                          onPaginate: (int? offset) => chatProvider.getChatList(context,offset!, reload: false),
-                          totalSize: chatProvider.chatModel!.totalSize,
-                          offset: int.parse(chatProvider.chatModel!.offset!),
-                          enabledPagination: chatProvider.chatModel == null,
-                          itemView: ListView.builder(
-                            itemCount: chatProvider.chatModel!.chat!.length,
-                            padding: EdgeInsets.zero,
-                            physics: const NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            itemBuilder: (context, index) {
-                              return  ChatCardWidget(chat: chatProvider.chatModel!.chat![index]);
-                            },
-                          ),
+      body: Consumer<ChatProvider>(
+        builder: (context, chatProvider, child) {
+          return Column(children: [
+            Container(
+                padding: const EdgeInsets.symmetric(
+                    vertical: Dimensions.paddingSizeExtraSmall),
+                child: const ChatHeader()),
+            chatProvider.chatModel != null
+                ? (chatProvider.chatModel!.chat != null &&
+                        chatProvider.chatModel!.chat!.isNotEmpty)
+                    ? Expanded(
+                        child: RefreshIndicator(
+                          onRefresh: () async {
+                            chatProvider.getChatList(context, 1);
+                          },
+                          child: Scrollbar(
+                              child: SingleChildScrollView(
+                                  controller: _scrollController,
+                                  child: Center(
+                                      child: SizedBox(
+                                          width: 1170,
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: Dimensions
+                                                    .paddingSizeDefault),
+                                            child: PaginatedListView(
+                                              reverse: false,
+                                              scrollController:
+                                                  _scrollController,
+                                              onPaginate: (int? offset) =>
+                                                  chatProvider.getChatList(
+                                                      context, offset!,
+                                                      reload: false),
+                                              totalSize: chatProvider
+                                                  .chatModel!.totalSize,
+                                              offset: int.parse(chatProvider
+                                                  .chatModel!.offset!),
+                                              enabledPagination:
+                                                  chatProvider.chatModel ==
+                                                      null,
+                                              itemView: ListView.builder(
+                                                itemCount: chatProvider
+                                                    .chatModel!.chat!.length,
+                                                padding: EdgeInsets.zero,
+                                                physics:
+                                                    const NeverScrollableScrollPhysics(),
+                                                shrinkWrap: true,
+                                                itemBuilder: (context, index) {
+                                                  return ChatCardWidget(
+                                                      chat: chatProvider
+                                                          .chatModel!
+                                                          .chat![index]);
+                                                },
+                                              ),
+                                            ),
+                                          ))))),
                         ),
-                      ))))),
-            ),
-          ) :const Expanded(child: NoDataScreen()): Expanded(child: CustomLoader(height: MediaQuery.of(context).size.height-500)),
-
-        ]);
-      },
+                      )
+                    : const Expanded(child: NoDataScreen())
+                : Expanded(
+                    child: CustomLoader(
+                        height: MediaQuery.of(context).size.height - 500)),
+          ]);
+        },
       ),
     );
   }
 }
-
-
-

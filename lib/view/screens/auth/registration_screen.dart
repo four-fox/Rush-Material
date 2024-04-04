@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
@@ -24,10 +25,17 @@ class RegistrationScreen extends StatefulWidget {
 class _RegistrationScreenState extends State<RegistrationScreen> with TickerProviderStateMixin{
   TabController? _tabController;
   int selectedIndex = 0;
-
+  String? _fcmToken = "";
   @override
   void initState() {
     super.initState();
+
+    FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+    _firebaseMessaging.getToken().then((token){
+      _fcmToken = token;
+      print("token auth $token");
+    });
+
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
 
     _tabController?.addListener((){
@@ -215,7 +223,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> with TickerProv
                                 shopName: authProvider.shopNameController.text.trim(),
                                 shopAddress: authProvider.shopAddressController.text.trim()
                             );
-                            authProvider.registration(context, registerModel).then((value){
+                            authProvider.registration(_fcmToken,context, registerModel,).then((value){
                               if(value.response!.statusCode == 200){
                                 showCupertinoModalPopup(context: context, builder: (_) => const RegisterSuccessfulWidget());
 

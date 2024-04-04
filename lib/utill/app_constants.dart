@@ -6,8 +6,9 @@ class AppConstants {
   static const String appVersion = '14.0';
   static const String companyName = 'Rush';
   // static const String baseUrl = 'https://rush.gologonow.app';
-  static const String baseUrl = 'http://18.217.50.199/rush';
-
+  // static const String baseUrl = 'http://18.217.50.199';
+  static const String baseUrl = 'http://rushmaterials.com';
+  static const String socketUrl = 'http://18.217.50.199:8011';
   static const String loginUri = '/api/v3/seller/auth/login';
   static const String configUri = '/api/v1/config';
   static const String sellerUri = '/api/v3/seller/seller-info';
@@ -184,6 +185,7 @@ class AppConstants {
   static const String currency = 'currency';
   static const String shippingType = 'shipping_type';
   static const String token = 'token';
+  static const String userId = 'userId';
   static const String countryCode = 'country_code';
   static const String languageCode = 'language_code';
   static const String cartList = 'cart_list';

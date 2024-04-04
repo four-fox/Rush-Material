@@ -74,7 +74,10 @@ class ChatCardWidget extends StatelessWidget {
 
                 Text(chat!.message!,
                   maxLines: 2,overflow: TextOverflow.ellipsis,
-                  style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeDefault,
+                  style:chat!.seenBySeller  ==  1 ?
+                  titilliumRegular.copyWith(fontSize: Dimensions.fontSizeDefault,
+                      color: ColorResources.getTextColor(context).withOpacity(.8))
+                      : titilliumBold.copyWith(fontSize: Dimensions.fontSizeDefault,
                       color: ColorResources.getTextColor(context).withOpacity(.8)),
                 ),
                 Text(DateConverter.customTime(DateTime.parse(chat!.createdAt!)),

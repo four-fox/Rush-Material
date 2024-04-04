@@ -52,6 +52,12 @@ class DashboardScreenState extends State<DashboardScreen> {
 
     NetworkInfo.checkConnectivity(context);
 
+    FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+    _firebaseMessaging.getToken().then((token){
+      print("token is $token");
+    });
+
+
     var androidInitialize = const AndroidInitializationSettings('notification_icon');
     var iOSInitialize = const IOSInitializationSettings();
     var initializationsSettings = InitializationSettings(android: androidInitialize, iOS: iOSInitialize);

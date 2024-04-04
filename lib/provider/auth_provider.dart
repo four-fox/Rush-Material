@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -51,18 +53,19 @@ class AuthProvider with ChangeNotifier {
   FocusNode shopAddressNode = FocusNode();
 
   Future<ApiResponse> login(BuildContext context,
-      {String? emailAddress, String? password}) async {
+      {fcmToken,String? emailAddress, String? password}) async {
     _isLoading = true;
     notifyListeners();
     ApiResponse apiResponse =
-        await authRepo!.login(emailAddress: emailAddress, password: password);
+        await authRepo!.login(fcmToken:fcmToken,emailAddress: emailAddress, password: password);
 
     if (apiResponse.response != null &&
         apiResponse.response!.statusCode == 200) {
       _isLoading = false;
       Map map = apiResponse.response!.data;
       String token = map["token"];
-      authRepo!.saveUserToken(token);
+      String userId = map["data"]["id"].toString();
+      authRepo!.saveUserToken(token,userId);
     } else {
       _isLoading = false;
       showCustomSnackBar(
@@ -276,11 +279,11 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<ApiResponse> registration(
+  Future<ApiResponse> registration(fcmToken,
       BuildContext context, RegisterModel registerModel) async {
     _isLoading = true;
     notifyListeners();
-    ApiResponse response = await authRepo!.registration(_sellerProfileImage,
+    ApiResponse response = await authRepo!.registration(fcmToken,_sellerProfileImage,
         _shopLogo, _shopBanner, secondaryBanner, registerModel);
     if (response.response!.statusCode == 200) {
       _isLoading = false;
@@ -302,9 +305,8 @@ class AuthProvider with ChangeNotifier {
           isError: false);
     } else {
       _isLoading = false;
-      Map map = response.response!.data;
-      String? message = map['message'];
-      showCustomSnackBar(message, Get.context!);
+      print(json.decode(response.response!.data)['message'][0]['message']);
+      showCustomSnackBar(json.decode(response.response!.data)['message'][0]['message'], Get.context!);
     }
     _isLoading = false;
     notifyListeners();

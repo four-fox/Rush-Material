@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sixvalley_vendor_app/helper/email_checker.dart';
@@ -29,7 +30,7 @@ class SignInWidgetState extends State<SignInWidget> {
   TextEditingController? _emailController;
   TextEditingController? _passwordController;
   GlobalKey<FormState>? _formKeyLogin;
-
+  String? _fcmToken = "";
   @override
   void initState() {
     super.initState();
@@ -39,6 +40,13 @@ class SignInWidgetState extends State<SignInWidget> {
 
     _emailController!.text = (Provider.of<AuthProvider>(context, listen: false).getUserEmail());
     _passwordController!.text = (Provider.of<AuthProvider>(context, listen: false).getUserPassword());
+
+    FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+    _firebaseMessaging.getToken().then((token){
+      _fcmToken = token;
+      print("token auth $token");
+    });
+
   }
 
   @override
@@ -154,7 +162,7 @@ class SignInWidgetState extends State<SignInWidget> {
                         showCustomSnackBar(getTranslated('enter_password', context), context);
                       }else if (password.length < 6) {
                         showCustomSnackBar(getTranslated('password_should_be', context), context);
-                      }else {authProvider.login(context, emailAddress: email, password: password).then((status) async {
+                      }else {authProvider.login(context, fcmToken:_fcmToken ,emailAddress: email, password: password).then((status) async {
                           if (status.response!.statusCode == 200) {
                             if (authProvider.isActiveRememberMe) {
                               authProvider.saveUserNumberAndPassword(email, password);

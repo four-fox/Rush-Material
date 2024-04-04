@@ -108,10 +108,10 @@ class NotificationHelper {
 
 Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
   debugPrint("onBackground: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
-  // var androidInitialize = const AndroidInitializationSettings('notification_icon');
-  // var iOSInitialize = const IOSInitializationSettings();
-  // var initializationsSettings = InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
-  // FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-  // flutterLocalNotificationsPlugin.initialize(initializationsSettings);
-  // NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, true);
+  var androidInitialize = const AndroidInitializationSettings('notification_icon');
+  var iOSInitialize = const IOSInitializationSettings();
+  var initializationsSettings = InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
+  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  flutterLocalNotificationsPlugin.initialize(initializationsSettings);
+  NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, true);
 }

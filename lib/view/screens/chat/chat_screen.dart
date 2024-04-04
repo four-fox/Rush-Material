@@ -12,53 +12,63 @@ import 'package:sixvalley_vendor_app/view/screens/chat/widget/send_message_widge
 class ChatScreen extends StatefulWidget {
   final String name;
   final int? userId;
-  const ChatScreen({Key? key, required this.userId, this.name = ''}) : super(key: key);
+  const ChatScreen({Key? key, required this.userId, this.name = ''})
+      : super(key: key);
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-
   final ImagePicker picker = ImagePicker();
-
-
-
 
   @override
   void initState() {
-    Provider.of<ChatProvider>(context, listen: false).getMessageList(widget.userId, 1);
+    Provider.of<ChatProvider>(context, listen: false)
+        .getMessageList(widget.userId, 1);
     super.initState();
+    Future.delayed(const Duration(milliseconds: 2000), () {
+      Provider.of<ChatProvider>(context, listen: false)
+          .isChatBoolValue(true);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ColorResources.getIconBg(context),
-      body: Consumer<ChatProvider>(builder: (context, chat, child) {
-        return Column(children: [
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (isTrue){
+        Provider.of<ChatProvider>(context, listen: false).isChatBoolValue(false);
+      },
+      child: Scaffold(
+        backgroundColor: ColorResources.getIconBg(context),
+        body: Consumer<ChatProvider>(builder: (context, chat, child) {
 
-          CustomAppBar(title: widget.name),
+          return Column(children: [
+            CustomAppBar(title: widget.name),
 
-          // Chats
-          Expanded(child: chat.messageList != null ? chat.messageList!.isNotEmpty ?
-          ListView.builder(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-            itemCount: chat.messageList!.length,
-            reverse: true,
-            itemBuilder: (context, index) {
+            // Chats
+            Expanded(
+                child: chat.messageList != null
+                    ? chat.messageList!.isNotEmpty
+                        ? ListView.builder(
+                            physics: const BouncingScrollPhysics(),
+                            padding:
+                                const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                            itemCount: chat.messageList!.length,
+                            reverse: true,
+                            itemBuilder: (context, index) {
+                              return MessageBubble(
+                                  message: chat.messageList![index]);
+                            },
+                          )
+                        : const SizedBox.shrink()
+                    : const ChatShimmer()),
 
-              return MessageBubble(message: chat.messageList![index]);
-            },
-          ) : const SizedBox.shrink() : const ChatShimmer()),
-
-          SendMessageWidget(id: widget.userId)
-        ]);
-      }),
+            SendMessageWidget(id: widget.userId)
+          ]);
+        }),
+      ),
     );
   }
 }
-
-
-

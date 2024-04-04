@@ -81,7 +81,7 @@ Future<void> init() async {
   sl.registerFactory(() => ShopProvider(shopRepo: sl()));
   sl.registerFactory(() => OrderProvider(orderRepo: sl()));
   sl.registerFactory(() => BankInfoProvider(bankInfoRepo: sl()));
-  sl.registerFactory(() => ChatProvider(chatRepo: sl()));
+  sl.registerFactory(() => ChatProvider(chatRepo: sl(),sharedPreferences: sl()));
   sl.registerFactory(() => BusinessProvider(businessRepo: sl()));
   sl.registerFactory(() => TransactionProvider(transactionRepo: sl()));
   sl.registerFactory(() => SellerProvider(shopRepo: sl()));
