@@ -16,13 +16,14 @@ class AuthRepo {
   AuthRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> login(
-      String countryCode, String phone, String password) async {
+      fcmToken,String countryCode, String phone, String password) async {
     return await apiClient.postData(AppConstants.loginUri,
-        {"country_code": countryCode, "phone": phone, "password": password});
+        {"country_code": countryCode, "phone": phone, "password": password,"fcm_token": fcmToken});
   }
 
   Future<http.StreamedResponse> SignUp(
-      {profilePic,
+      {fcmToken,
+      profilePic,
       fName,
       lName,
       countryCode,
@@ -31,20 +32,20 @@ class AuthRepo {
       password,
       confirmPassword,
       identityType,
-      List?  identityImages,
+      List? identityImages,
       identityNumber,
       address}) async {
+    http.MultipartRequest request = http.MultipartRequest(
+        'POST', Uri.parse('${AppConstants.baseUri}${AppConstants.signupUri}'));
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
 
-
-    http.MultipartRequest request = http.MultipartRequest('POST',
-        Uri.parse('${AppConstants.baseUri}${AppConstants.signupUri}'));
-    request.headers.addAll(<String, String>{'Authorization': 'Bearer ${sharedPreferences.getString(AppConstants.token)}'});
-
-    if(identityImages != null){
-      for (int i = 0; i < identityImages.length;i++){
+    if (identityImages != null) {
+      for (int i = 0; i < identityImages.length; i++) {
         File pickedFileIdentity = File(identityImages[i].path);
         request.files.add(http.MultipartFile(
-            'identity_image[]', pickedFileIdentity.readAsBytes().asStream(), pickedFileIdentity.lengthSync(),
+            'identity_image[]',
+            pickedFileIdentity.readAsBytes().asStream(),
+            pickedFileIdentity.lengthSync(),
             filename: pickedFileIdentity.path.split('/').last));
       }
     }
@@ -58,6 +59,7 @@ class AuthRepo {
 
     _fields.addAll(<String, String>{
       // "image": profilePic,
+      "fcm_token": fcmToken,
       "f_name": fName,
       "l_name": lName,
       "country_code": countryCode,
@@ -111,8 +113,13 @@ class AuthRepo {
     return response;
   }
 
-  Future<bool> saveUserToken(String token) async {
+  Future<bool> saveUserToken(String token, id) async {
     apiClient.token = token;
+
+    if (id != null) {
+      await sharedPreferences!.setString(AppConstants.userId, id);
+    }
+
     apiClient.updateHeader(
         token, sharedPreferences.getString(AppConstants.languageCode));
     return await sharedPreferences.setString(AppConstants.token, token);

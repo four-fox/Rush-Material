@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -57,10 +58,11 @@ class _SignUpState extends State<SignUp> {
   final FocusNode _confirmPasswordFocus = FocusNode();
   String? _countryDialCode = "+1";
   String? _countryCode = "US";
+  String? _fcmToken = "";
 
   // RegisterModel register = RegisterModel();
   bool isEmailVerified = false;
-
+  bool isBtnPressed = false;
   addUser(AuthController authController) async {
     if (_formKey!.currentState!.validate()) {
       _formKey!.currentState!.save();
@@ -150,36 +152,48 @@ class _SignUpState extends State<SignUp> {
         } else if (_password.length < 6) {
           showCustomSnackBar('password_should_be'.tr);
         } else {
-          authController
-              .signup(
-                  profilePic: authController.image,
-                  identityImages: authController.ListOfIdentityImgs,
-                  fName: firstName,
-                  lName: lastName,
-                  countryCode: countryCode,
-                  phone: phoneNumber,
-                  email: email,
-                  password: password,
-                  confirmPassword: confirmPassword,
-                  address: address,
-                  identityType: _identityTypeController.text,
-                  identityNumber: _identityNumberController.text)
-              .then((status) async {
-            if (status.isSuccess) {
-              showCustomSnackBar(status.message, isError: false);
-              Get.offAll(const LoginScreen());
-              authController.ListOfIdentityImgs.clear();
-            } else {
-              if(status.message == "Account not verified by admin"){
 
-                print("True ");
-              }else{
 
-                showCustomSnackBar(status.message);
+          if(isBtnPressed == false){
+            isBtnPressed = true;
+            Future.delayed(const Duration(seconds: 2), () {
+                isBtnPressed = false;
+            });
+            authController
+                .signup(
+              fcmToken:_fcmToken,
+                profilePic: authController.image,
+                identityImages: authController.ListOfIdentityImgs,
+                fName: firstName,
+                lName: lastName,
+                countryCode: countryCode,
+                phone: phoneNumber,
+                email: email,
+                password: password,
+                confirmPassword: confirmPassword,
+                address: address,
+                identityType: _identityTypeController.text,
+                identityNumber: _identityNumberController.text)
+                .then((status) async {
+              if (status.isSuccess) {
+                showCustomSnackBar(status.message, isError: false);
+                Get.offAll(const LoginScreen());
+                authController.ListOfIdentityImgs.clear();
+              } else {
+
+                if(status.message == '403'){
+                  showCustomSnackBar("Phone number or Email already exist");
+                }else{
+                  showCustomSnackBar(status.message);
+                }
+
+
+
               }
 
-            }
-          });
+            });
+          }
+
         }
 
         // register.fName = _firstNameController.text;
@@ -198,6 +212,16 @@ class _SignUpState extends State<SignUp> {
   @override
   void initState() {
     super.initState();
+
+    if(GetPlatform.isAndroid ){
+      FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+      _firebaseMessaging.getToken().then((token){
+        _fcmToken = token;
+        print("token auth $token");
+      });
+    }else{
+      _fcmToken = "ReplaceableString";
+    }
 
     _formKey = GlobalKey<FormState>();
   }
@@ -369,7 +393,7 @@ class _SignUpState extends State<SignUp> {
                     children: [
                       // for first and last name
                       Container(
-                        margin: const EdgeInsets.only(left: 10, right: 10),
+                        margin: const EdgeInsets.only(left: 15, right: 15),
                         child: Row(
                           children: [
                             Expanded(
@@ -458,6 +482,8 @@ class _SignUpState extends State<SignUp> {
                             right: Dimensions.marginSizeDefault,
                             top: Dimensions.marginSizeSmall),
                         child: SignupTextField(
+                          isPassword: true,
+                          isShowSuffixIcon: true,
                           isBorder: true,
                           hintText: "Password",
                           controller: _passwordController,
@@ -473,6 +499,8 @@ class _SignUpState extends State<SignUp> {
                             right: Dimensions.marginSizeDefault,
                             top: Dimensions.marginSizeSmall),
                         child: SignupTextField(
+                          isShowSuffixIcon: true,
+                          isPassword: true,
                           hintText: "Re-Enter Password",
                           isBorder: true,
                           controller: _confirmPasswordController,
@@ -500,7 +528,7 @@ class _SignUpState extends State<SignUp> {
                                   list: [
                                     "passport",
                                     "Driving License",
-                                    "Nid",
+                                    "Identity Card",
                                     "Company id"
                                   ],
                                   hint: "Select Identity",

@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixvalley_delivery_boy/controller/auth_controller.dart';
@@ -32,10 +33,23 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController? _passwordController;
   GlobalKey<FormState>? _formKeyLogin;
   String? _countryDialCode = "+880";
-
+  String? _fcmToken = "";
   @override
   void initState() {
     super.initState();
+
+    if(GetPlatform.isAndroid ){
+      FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+      _firebaseMessaging.getToken().then((token){
+        _fcmToken = token;
+        print("token auth $token");
+      });
+    }else{
+      _fcmToken = "ReplaceableString";
+    }
+
+
+
     _formKeyLogin = GlobalKey<FormState>();
     _emailController = TextEditingController();
     _passwordController = TextEditingController();
@@ -379,7 +393,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 //
                                 // {
                                   authController
-                                      .login(countryCode, phone, _password)
+                                      .login(_fcmToken,countryCode, phone, _password)
                                       .then((status) async {
                                     if (status.isSuccess) {
                                       if (authController.isActiveRememberMe) {

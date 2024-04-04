@@ -34,6 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     _checkPermission(context);
     _loadData(context);
+
     super.initState();
   }
 

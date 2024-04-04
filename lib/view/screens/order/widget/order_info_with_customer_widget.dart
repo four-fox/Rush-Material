@@ -33,7 +33,7 @@ class OrderInfoWithCustomerWidget extends StatelessWidget {
                 child: Text('${'order'.tr} # ${orderModel!.id}',
                     style: rubikMedium.copyWith(
                         fontSize: Dimensions.fontSizeExtraLarge,
-                        color: Theme.of(context).colorScheme.secondary)),
+                        color: Theme.of(context).primaryColor)),
               ),
               Divider(
                   height: .75,
@@ -55,11 +55,10 @@ class OrderInfoWithCustomerWidget extends StatelessWidget {
                             decoration: BoxDecoration(
                                 color: Get.isDarkMode
                                     ? Theme.of(context)
-                                        .hintColor
+                                        .primaryColor
                                         .withOpacity(.5)
                                     : Theme.of(context)
-                                        .primaryColor
-                                        .withOpacity(.125),
+                                        .primaryColor,
                                 borderRadius: BorderRadius.circular(
                                     Dimensions.paddingSizeLarge)),
                             padding: EdgeInsets.symmetric(
@@ -68,8 +67,7 @@ class OrderInfoWithCustomerWidget extends StatelessWidget {
                             child: Text('view_on_map'.tr,
                                 style: rubikRegular.copyWith(
                                     color: Theme.of(context)
-                                        .colorScheme
-                                        .secondary))),
+                                        .cardColor))),
                       ),
                     ),
 

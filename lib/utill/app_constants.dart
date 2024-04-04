@@ -8,7 +8,8 @@ class AppConstants {
   static const String appName = 'Deliveryman';
   static const String polylineMapKey = 'MAP_KEY';
   // static const String baseUri = 'https://rush.gologonow.app';
-  static const String baseUri = 'http://18.217.50.199/rush';
+  static const String baseUri = 'https://rushmaterials.com';
+  static const String socketUrl = 'http://18.217.50.199:8011';
   static const String profileUri = '/api/v2/delivery-man/info';
   static const String configUri = '/api/v1/config';
   static const String loginUri = '/api/v2/delivery-man/auth/login';
@@ -73,6 +74,7 @@ class AppConstants {
   // Shared Key
   static const String theme = 'theme';
   static const String token = 'token';
+  static const String userId = 'userId';
   static const String countryCode = 'country_code';
   static const String languageCode = 'language_code';
   static const String cartList = 'cart_list';

@@ -11,6 +11,7 @@ class MessageListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return SingleChildScrollView(
       controller: scrollController,
       reverse: true,

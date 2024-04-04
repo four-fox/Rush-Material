@@ -2,6 +2,7 @@ import 'dart:convert';
 
 
 import 'package:flutter/services.dart';
+import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:get/get.dart';
 import 'package:sixvalley_delivery_boy/controller/auth_controller.dart';
@@ -30,7 +31,7 @@ import 'package:sixvalley_delivery_boy/data/repository/profile_repo.dart';
 import 'package:sixvalley_delivery_boy/data/repository/splash_repo.dart';
 import 'package:sixvalley_delivery_boy/data/repository/wallet_repo.dart';
 import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
-
+final sl = GetIt.instance;
 Future<Map<String, Map<String, String>>> init() async {
   // Core
   final sharedPreferences = await SharedPreferences.getInstance();
@@ -61,7 +62,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ProfileController(profileRepo: Get.find()));
   Get.lazyPut(() => LocalizationController(sharedPreferences: sharedPreferences));
   Get.lazyPut(() => RiderController(riderRepo : Get.find()));
-  Get.lazyPut(() => ChatController(chatRepo: Get.find()));
+  Get.lazyPut(() => ChatController(chatRepo: Get.find(),sharedPreferences: sharedPreferences));
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => WalletController(walletRepo: Get.find()));
   Get.lazyPut(() => BottomMenuController());

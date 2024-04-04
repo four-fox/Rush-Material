@@ -46,7 +46,7 @@ class ConversationItemCardWidget extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border.all(color: Theme.of(context).primaryColor.withOpacity(.5),width: .35),
 
-            color: chat!.seenByDeliveryMan == 1? Theme.of(context).cardColor : Theme.of(context).primaryColor.withOpacity(.1),
+            color: chat!.seenByDeliveryMan != 1? Theme.of(context).cardColor : Theme.of(context).primaryColor.withOpacity(.1),
             borderRadius: BorderRadius.circular(Dimensions.paddingSizeOverLarge),
             boxShadow: [BoxShadow(color:Get.isDarkMode? Theme.of(context).primaryColor.withOpacity(.5) : Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
           ),

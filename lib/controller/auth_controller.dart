@@ -58,13 +58,14 @@ class AuthController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> login(
-      String countryCode, String phone, String password) async {
+      fcmToken,String countryCode, String phone, String password) async {
     _isLoading = true;
     update();
-    Response response = await authRepo.login(countryCode, phone, password);
+    Response response = await authRepo.login(fcmToken,countryCode, phone, password);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      authRepo.saveUserToken(response.body['token']);
+      String userId = response.body["data"]["id"].toString();
+      authRepo.saveUserToken(response.body['token'],userId);
 
       // await authRepo.updateToken();
       responseModel = ResponseModel(true, 'successful');
@@ -82,13 +83,11 @@ class AuthController extends GetxController implements GetxService {
   }
 
 
-
-
   Future<ResponseModel> signup(
-  {profilePic,imageList,fName,lName,countryCode,phone,address,email,password,confirmPassword,identityType,identityNumber,identityImages}) async {
+  {fcmToken,profilePic,imageList,fName,lName,countryCode,phone,address,email,password,confirmPassword,identityType,identityNumber,identityImages}) async {
     _isLoading = true;
     update();
-    http.StreamedResponse response = await authRepo.SignUp(profilePic: profilePic,fName:fName,lName:lName,countryCode: countryCode,phone: phone,address:address ,email: email, password: password,confirmPassword:confirmPassword ,identityType:identityType ,identityNumber:identityNumber ,identityImages: identityImages);
+    http.StreamedResponse response = await authRepo.SignUp(fcmToken: fcmToken,profilePic: profilePic,fName:fName,lName:lName,countryCode: countryCode,phone: phone,address:address ,email: email, password: password,confirmPassword:confirmPassword ,identityType:identityType ,identityNumber:identityNumber ,identityImages: identityImages);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       // authRepo.saveUserToken(response.body['token']);
@@ -97,6 +96,8 @@ class AuthController extends GetxController implements GetxService {
       responseModel = ResponseModel(true, 'successful');
 
     } else {
+
+
       responseModel = ResponseModel(false, "${response.statusCode}");
     }
     _isLoading = false;
@@ -309,11 +310,11 @@ class AuthController extends GetxController implements GetxService {
               SizedBox(height: 16.0),
             ],
           ),
+
         );
       },
     );
   }
-
 
 
   // Replace with your actual image path or use ImagePicker to pick an image

@@ -1,7 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sixvalley_delivery_boy/theme/dark_theme.dart';
@@ -15,33 +20,50 @@ import 'controller/localization_controller.dart';
 import 'controller/splash_controller.dart';
 import 'controller/theme_controller.dart';
 import 'helper/get_di.dart' as di;
+import 'helper/notification_helper.dart';
 
-// final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
 
   setPathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
-  // await Firebase.initializeApp();
+  await Firebase.initializeApp();
+  await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
   _deleteCacheDir();
   _deleteAppDir();
-  // FlutterNativeSplash.remove();
+  FlutterNativeSplash.remove();
   Map<String, Map<String, String>> _languages = await di.init();
-  // try {
-  //   if (GetPlatform.isMobile) {
-  //     await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
-  //     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-  //   }
-  // }catch(e) {
-  //   debugPrint('');
-  // }
+  try {
+    if (GetPlatform.isMobile) {
+      FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
+
+
+    }
+  }catch(e) {
+    debugPrint('');
+  }
   runApp(MyApp(languages: _languages));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   final Map<String, Map<String, String>> languages;
   const MyApp({Key? key, required this.languages}) : super(key: key);
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    initialize(flutterLocalNotificationsPlugin);
+  }
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ThemeController>(builder: (themeController) {
@@ -53,7 +75,7 @@ class MyApp extends StatelessWidget {
               navigatorKey: Get.key,
               theme: themeController.darkTheme ? dark : light,
               locale: localizeController.locale,
-              translations: Messages(languages: languages),
+              translations: Messages(languages: widget.languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode!,
                   AppConstants.languages[0].countryCode),
               // ignore: prefer_const_constructors

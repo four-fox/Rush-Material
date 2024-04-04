@@ -26,6 +26,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void initState() {
     super.initState();
     Get.find<ChatController>().getConversationList(1);
+    Get.find<ChatController>().isChatBoolValue(false);
+
+      Get.find<ChatController>().socketConnect();
+
+
+
   }
 
   @override

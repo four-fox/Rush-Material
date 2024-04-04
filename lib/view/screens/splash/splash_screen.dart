@@ -4,6 +4,7 @@ import 'package:connectivity/connectivity.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixvalley_delivery_boy/controller/auth_controller.dart';
 import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
 import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
@@ -29,6 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+
 
     // FirebaseMessaging.instance.subscribeToTopic(AppConstants.topic);
     bool _firstTime = true;
@@ -71,6 +73,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {
         Timer(const Duration(seconds: 1), () async {
+
           if (Get.find<AuthController>().isLoggedIn()) {
             // Get.find<AuthController>().updateToken();
             await Get.find<ProfileController>().getProfile();

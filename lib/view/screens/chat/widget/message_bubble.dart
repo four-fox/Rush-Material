@@ -28,11 +28,11 @@ class MessageBubble extends StatelessWidget {
 
     String image = Get.find<ChatController>().userTypeIndex == 0?  message.sellerInfo != null ?
     message.sellerInfo!.shops![0].image??'':'' :Get.find<ChatController>().userTypeIndex == 1?
-    message.customer!.image?? '': Get.find<SplashController>().configModel!.companyLogo??'';
+    message.customer != null ?  message.customer!.image?? '': Get.find<SplashController>().configModel!.companyLogo??'':"";
 
     String? name = Get.find<ChatController>().userTypeIndex == 0?   message.sellerInfo != null ?
     message.sellerInfo!.shops![0].name :'Shop not found' :Get.find<ChatController>().userTypeIndex == 1?
-    message.customer!.fName! + ' ' +message.customer!.lName! : AppConstants.companyName;
+    message.customer != null ? message.customer!.fName! + ' ' +message.customer!.lName! : AppConstants.companyName:'';
 
 
     bool _isReply = message.sentByCustomer == 1 || message.sentBySeller == 1 || message.sentByAdmin == 1;
@@ -43,12 +43,12 @@ class MessageBubble extends StatelessWidget {
       padding:  EdgeInsets.all(Dimensions.paddingSizeDefault),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        Text(name!, style: rubikRegular.copyWith(fontSize: Dimensions.fontSizeLarge,
-            color: Get.find<ChatController>().userTypeIndex == 0 && message.sellerInfo == null ?
-            Theme.of(context).colorScheme.error :
-            Get.find<ChatController>().userTypeIndex == 1 && message.customer == null ?
-            Theme.of(context).colorScheme.error : null)),
-         SizedBox(height: Dimensions.paddingSizeSmall),
+        // Text(name!, style: rubikRegular.copyWith(fontSize: Dimensions.fontSizeLarge,
+        //     color: Get.find<ChatController>().userTypeIndex == 0 && message.sellerInfo == null ?
+        //     Theme.of(context).colorScheme.error :
+        //     Get.find<ChatController>().userTypeIndex == 1 && message.customer == null ?
+        //     Theme.of(context).colorScheme.error : null)),
+        //  SizedBox(height: Dimensions.paddingSizeSmall),
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
@@ -97,8 +97,8 @@ class MessageBubble extends StatelessWidget {
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-        Text(Get.find<ProfileController>().profileModel!.fName!+" "+Get.find<ProfileController>().profileModel!.lName!, style: rubikRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
-         SizedBox(height: Dimensions.paddingSizeSmall),
+        // Text(Get.find<ProfileController>().profileModel!.fName!+" "+Get.find<ProfileController>().profileModel!.lName!, style: rubikRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        //  SizedBox(height: Dimensions.paddingSizeSmall),
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
 
