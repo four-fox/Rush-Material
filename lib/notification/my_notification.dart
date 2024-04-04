@@ -1,15 +1,17 @@
-/*
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 //import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_sixvalley_ecommerce/main.dart';
+import 'package:flutter_sixvalley_ecommerce/provider/splash_provider.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/order/order_details_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/utill/app_constants.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
 
 class MyNotification {
 
@@ -18,10 +20,18 @@ class MyNotification {
     var iOSInitialize = const IOSInitializationSettings();
     var initializationsSettings = InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
     flutterLocalNotificationsPlugin.initialize(initializationsSettings, onSelectNotification: (String? payload) async {
+
+
       try{
         if(payload != null && payload.isNotEmpty) {
+
           Get.navigator!.push(
-              MaterialPageRoute(builder: (context) => OrderDetailsScreen(orderId: int.parse(payload),orderType: 'default_type')));
+              MaterialPageRoute(builder: (context) {
+                Provider.of<SplashProvider>(context, listen: false)
+                    .initConfig(context);
+                print("dsadsadasdasdas: ");
+                return OrderDetailsScreen(orderId: int.parse(payload),orderType: 'default_type');
+              }));
         }
       }catch (e) {
         if (kDebugMode) {
@@ -32,24 +42,22 @@ class MyNotification {
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      if (kDebugMode) {
         print("onMessage: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
-      }
+
+
       showNotification(message, flutterLocalNotificationsPlugin, false);
     });
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      if (kDebugMode) {
         print("onOpenApp: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
-      }
+
       try{
         if(message.notification!.titleLocKey != null && message.notification!.titleLocKey!.isNotEmpty) {
           Get.navigator!.push(
               MaterialPageRoute(builder: (context) => OrderDetailsScreen(orderId: int.parse(message.notification!.titleLocKey!),orderType: 'default_type')));
         }
       }catch (e) {
-        if (kDebugMode) {
           print(e);
-        }
+
       }
     });
   }
@@ -143,10 +151,9 @@ class MyNotification {
   }
 
 }
-
+@pragma('vm:entry-point')
 Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
-  if (kDebugMode) {
     print("onBackground: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
-  }
+
+
 }
-*/

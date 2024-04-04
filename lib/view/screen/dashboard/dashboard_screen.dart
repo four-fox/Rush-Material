@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sixvalley_ecommerce/helper/network_info.dart';
 import 'package:flutter_sixvalley_ecommerce/provider/splash_provider.dart';
@@ -41,6 +42,11 @@ class DashBoardScreenState extends State<DashBoardScreen> {
 
     NetworkInfo.checkConnectivity(context);
 
+
+    FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+    _firebaseMessaging.getToken().then((token){
+      print("token is $token");
+    });
   }
 
   @override

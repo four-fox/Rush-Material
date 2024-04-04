@@ -60,15 +60,20 @@ class SocialLoginWidgetState extends State<SocialLoginWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+
+        Provider.of<SplashProvider>(context,listen: false).configModel != null?
         Provider.of<SplashProvider>(context,listen: false).configModel!.socialLogin![0].status!?
        Provider.of<SplashProvider>(context,listen: false).configModel!.socialLogin![1].status!?
         Center(child: Text(getTranslated('social_login', context)!))
-        :Center(child: Text(getTranslated('social_login', context)!)):const SizedBox(),
+        :Center(child: Text(getTranslated('social_login', context)!)):const SizedBox():const SizedBox(),
 
 
         Container(color: Provider.of<ThemeProvider>(context).darkTheme ? Theme.of(context).canvasColor : Colors.transparent,
           child: Row(mainAxisAlignment: MainAxisAlignment.center,
             children: [
+
+              Provider.of<SplashProvider>(context,listen: false).configModel != null ?
+
              Provider.of<SplashProvider>(context,listen: false).configModel!.socialLogin![0].status!?
 
               InkWell(
@@ -108,9 +113,9 @@ class SocialLoginWidgetState extends State<SocialLoginWidget> {
                     ),
                   ),
                 ),
-              ) :const SizedBox(),
+              ) :const SizedBox():const SizedBox(),
 
-
+              Provider.of<SplashProvider>(context,listen: false).configModel !=null?
               Provider.of<SplashProvider>(context,listen: false).configModel!.socialLogin![1].status!?
               InkWell(
                 onTap: () async{
@@ -140,7 +145,7 @@ class SocialLoginWidgetState extends State<SocialLoginWidget> {
                     ),
                   ),
                 ),
-              ):const SizedBox(),
+              ):const SizedBox():const SizedBox(),
 
             ],
           ),

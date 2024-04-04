@@ -13,10 +13,13 @@ import 'package:flutter_sixvalley_ecommerce/view/screen/auth/auth_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/dashboard/dashboard_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/maintenance/maintenance_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/onboarding/onboarding_screen.dart';
+import 'package:flutter_sixvalley_ecommerce/view/screen/order/order_details_screen.dart';
 import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({Key? key,this.orderId}) : super(key: key);
+
+ final int? orderId;
 
   @override
   SplashScreenState createState() => SplashScreenState();
@@ -74,37 +77,48 @@ class SplashScreenState extends State<SplashScreen> {
       if (isSuccess) {
         Provider.of<SplashProvider>(context, listen: false)
             .initSharedPrefData();
-        Timer(const Duration(seconds: 1), () {
-          if (Provider.of<SplashProvider>(context, listen: false)
-              .configModel!
-              .maintenanceMode!) {
-            Navigator.of(context).pushReplacement(MaterialPageRoute(
-                builder: (BuildContext context) => const MaintenanceScreen()));
-          } else {
-            if (Provider.of<AuthProvider>(context, listen: false)
-                .isLoggedIn()) {
-              Provider.of<AuthProvider>(context, listen: false)
-                  .updateToken(context);
-              Provider.of<ProfileProvider>(context, listen: false)
-                  .getUserInfo(context);
+        if(widget.orderId !=null){
+          Navigator.of(context).pushReplacement(MaterialPageRoute(
+              builder: (BuildContext context) => OrderDetailsScreen(
+                  orderId:widget.orderId,
+                  orderType: 'default_type',
+                  isNotification: true),));
+        }else{
+          Timer(const Duration(seconds: 1), () {
+            if (Provider.of<SplashProvider>(context, listen: false)
+                .configModel!
+                .maintenanceMode!) {
               Navigator.of(context).pushReplacement(MaterialPageRoute(
-                  builder: (BuildContext context) => const DashBoardScreen()));
+                  builder: (BuildContext context) => const MaintenanceScreen()));
             } else {
-              if (Provider.of<SplashProvider>(context, listen: false)
-                  .showIntro()!) {
+              if (Provider.of<AuthProvider>(context, listen: false)
+                  .isLoggedIn()) {
+                Provider.of<AuthProvider>(context, listen: false)
+                    .updateToken(context);
+                Provider.of<ProfileProvider>(context, listen: false)
+                    .getUserInfo(context);
                 Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (BuildContext context) => OnBoardingScreen(
-                          indicatorColor: ColorResources.grey,
-                          selectedIndicatorColor:
-                              Theme.of(context).primaryColor,
-                        )));
+                    builder: (BuildContext context) => const DashBoardScreen()));
               } else {
-                Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (BuildContext context) => const AuthScreen()));
+                if (Provider.of<SplashProvider>(context, listen: false)
+                    .showIntro()!) {
+                  Navigator.of(context).pushReplacement(MaterialPageRoute(
+                      builder: (BuildContext context) => OnBoardingScreen(
+                        indicatorColor: ColorResources.grey,
+                        selectedIndicatorColor:
+                        Theme.of(context).primaryColor,
+                      )));
+                } else {
+                  Navigator.of(context).pushReplacement(MaterialPageRoute(
+                      builder: (BuildContext context) => const AuthScreen()));
+                }
               }
             }
-          }
-        });
+          });
+        }
+      }else{
+        Navigator.of(context).pushReplacement(MaterialPageRoute(
+            builder: (BuildContext context) => const AuthScreen()));
       }
     });
   }

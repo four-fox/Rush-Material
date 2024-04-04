@@ -16,39 +16,74 @@ class ChatItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String? baseUrl =
+        Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0
+            ? Provider.of<SplashProvider>(context, listen: false)
+                .baseUrls!
+                .shopImageUrl
+            : Provider.of<SplashProvider>(context, listen: false)
+                .baseUrls!
+                .deliveryManImage;
+    String? image =
+        Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0
+            ? chat!.sellerInfo != null
+                ? chat!.sellerInfo?.shops![0].image
+                : ''
+            : chat!.deliveryMan!.image;
 
-    String? baseUrl = Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0 ?
-    Provider.of<SplashProvider>(context, listen: false).baseUrls!.shopImageUrl:
-    Provider.of<SplashProvider>(context, listen: false).baseUrls!.deliveryManImage;
-    String? image = Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0 ?
-    chat!.sellerInfo != null? chat!.sellerInfo?.shops![0].image :'' : chat!.deliveryMan!.image;
+    int? id =
+        Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0
+            ? chat!.sellerId
+            : chat!.deliveryManId;
+    String name =
+        Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0
+            ? chat!.sellerInfo != null
+                ? chat!.sellerInfo!.shops![0].name!
+                : 'Shop not found'
+            : "${chat!.deliveryMan!.fName!} ${chat!.deliveryMan!.lName!}";
 
-    int? id = Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0 ?
-    chat!.sellerId : chat!.deliveryManId;
-    String name = Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0 ?
-    chat!.sellerInfo != null ? chat!.sellerInfo!.shops![0].name! : 'Shop not found': "${chat!.deliveryMan!.fName!} ${chat!.deliveryMan!.lName!}";
-
-    
     return Column(
       children: [
         ListTile(
-          leading: ClipOval(
+          leading: ClipRRect(
+            borderRadius: BorderRadius.circular(60),
             child: Container(
-              color: Theme.of(context).highlightColor,
-              child: CustomImage(image: '$baseUrl/$image'))),
 
+              width: 60,
+                height: 60,
+
+                decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor,
+                  image: DecorationImage(image:
+                      NetworkImage('$baseUrl/$image'),fit: BoxFit.fill
+                  )
+                ),
+                // child: CustomImage(image: '$baseUrl/$image',fit: BoxFit.cover,)
+    ),
+          ),
           title: Text(name, style: titilliumSemiBold),
-
-          subtitle: Text(chat!.message!, maxLines: 4,overflow: TextOverflow.ellipsis,
-              style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
-
-          trailing: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text(DateConverter.localDateToIsoStringAMPM(DateTime.parse(chat!.createdAt!)),
-                style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
-
+          subtitle: Text(chat!.message!,
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis,
+              style: chat!.seenByCustomer != 1
+                  ? titilliumBold.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall)
+                  : titilliumRegular.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall)),
+          trailing:
+              Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text(
+                DateConverter.localDateToIsoStringAMPM(
+                    DateTime.parse(chat!.createdAt!)),
+                style: titilliumRegular.copyWith(
+                  fontSize: Dimensions.fontSizeExtraSmall,
+                )),
           ]),
           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) {
-            return ChatScreen(id: id, name: name,);
+            return ChatScreen(
+              id: id,
+              name: name,
+            );
           })),
         ),
         const Divider(height: 2, color: ColorResources.chatIconColor),

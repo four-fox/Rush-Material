@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -33,11 +36,13 @@ import 'package:flutter_sixvalley_ecommerce/theme/light_theme.dart';
 import 'package:flutter_sixvalley_ecommerce/utill/app_constants.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/order/order_details_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/splash/splash_screen.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 
 import 'di_container.dart' as di;
 import 'helper/custom_delegate.dart';
 import 'localization/app_localization.dart';
+import 'notification/my_notification.dart';
 import 'provider/banner_provider.dart';
 import 'provider/flash_deal_provider.dart';
 import 'provider/product_details_provider.dart';
@@ -50,13 +55,15 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
   WidgetsFlutterBinding.ensureInitialized();
-  //await Firebase.initializeApp();
+  await GetStorage.init();
+
+  await Firebase.initializeApp();
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
   await di.init();
   final NotificationAppLaunchDetails? notificationAppLaunchDetails =
       await flutterLocalNotificationsPlugin.getNotificationAppLaunchDetails();
   int? orderID;
-  /* if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
+   if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
     orderID = (notificationAppLaunchDetails!.payload != null && notificationAppLaunchDetails.payload!.isNotEmpty)
         ? int.parse(notificationAppLaunchDetails.payload!) : null;
   }
@@ -64,12 +71,11 @@ Future<void> main() async {
   if (remoteMessage != null) {
     orderID = remoteMessage.notification?.titleLocKey != null ? int.parse(remoteMessage.notification!.titleLocKey!) : null;
   }
-  if (kDebugMode) {
     print('========-notification-----$orderID----===========');
-  }
+
 
   await MyNotification.initialize(flutterLocalNotificationsPlugin);
-  FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);*/
+  FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
 
   runApp(MultiProvider(
     providers: [
@@ -125,6 +131,7 @@ class MyApp extends StatelessWidget {
     for (var language in AppConstants.languages) {
       locals.add(Locale(language.languageCode!, language.countryCode));
     }
+    print("fromMain");
     return MaterialApp(
       title: AppConstants.appName,
       navigatorKey: navigatorKey,
@@ -139,12 +146,14 @@ class MyApp extends StatelessWidget {
         FallbackLocalizationDelegate()
       ],
       supportedLocales: locals,
-      home: orderId == null
-          ? const SplashScreen()
-          : OrderDetailsScreen(
-              orderId: orderId,
-              orderType: 'default_type',
-              isNotification: true),
+      home:
+      // orderId == null
+      //     ?
+       SplashScreen(orderId:orderId)
+          // : OrderDetailsScreen(
+          //     orderId: orderId,
+          //     orderType: 'default_type',
+          //     isNotification: true),
     );
   }
 }

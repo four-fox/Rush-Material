@@ -5,7 +5,9 @@ class AppConstants {
   static const String appVersion = '14.0';
   // static const String baseUrl = 'https://6valley.6amtech.com';
   // static const String baseUrl = 'https://rush.gologonow.app';
-  static const String baseUrl = 'http://18.217.50.199/rush';
+  // static const String baseUrl = 'http://18.217.50.199';
+  static const String baseUrl = 'http://rushmaterials.com';
+  static const String socketUrl = 'http://18.217.50.199:8011';
   static const String userId = 'userId';
   static const String name = 'name';
   static const String categoriesUri = '/api/v1/categories';
@@ -161,6 +163,9 @@ class AppConstants {
   static const String theme = 'theme';
   static const String topic = 'sixvalley';
   static const String userAddress = 'user_address';
+
+
+
 
   static List<LanguageModel> languages = [
     LanguageModel(

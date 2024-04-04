@@ -22,7 +22,7 @@ class MessageBubble extends StatelessWidget {
     Provider.of<SplashProvider>(context, listen: false).baseUrls!.shopImageUrl:
     Provider.of<SplashProvider>(context, listen: false).baseUrls!.deliveryManImage;
     String? image = Provider.of<ChatProvider>(context, listen: false).userTypeIndex == 0 ?
-    message.sellerInfo != null? message.sellerInfo?.shops![0].image :'' : message.deliveryMan!.image;
+    message.sellerInfo != null? message.sellerInfo?.shops![0].image :'' :message.deliveryMan != null ? message.deliveryMan!.image:"";
 
     return Row(crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,

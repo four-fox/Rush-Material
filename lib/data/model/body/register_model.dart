@@ -1,4 +1,6 @@
 class RegisterModel {
+
+  String? fcmToken;
   String? email;
   String? password;
   String? fName;
@@ -7,9 +9,10 @@ class RegisterModel {
   String? socialId;
   String? loginMedium;
 
-  RegisterModel({this.email, this.password, this.fName, this.lName, this.socialId,this.loginMedium});
+  RegisterModel({this.fcmToken,this.email, this.password, this.fName, this.lName, this.socialId,this.loginMedium});
 
   RegisterModel.fromJson(Map<String, dynamic> json) {
+    fcmToken = json['fcm_token'];
     email = json['email'];
     password = json['password'];
     fName = json['f_name'];
@@ -21,6 +24,7 @@ class RegisterModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['fcm_token'] = fcmToken;
     data['email'] = email;
     data['password'] = password;
     data['f_name'] = fName;

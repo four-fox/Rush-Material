@@ -85,10 +85,14 @@ class AuthRepo {
   }
 
   // for  user token
-  Future<void> saveUserToken(String token) async {
+  Future<void> saveUserToken(String token, {id}) async {
     dioClient!.updateHeader(token, null);
 
     try {
+      if(id != null){
+        await sharedPreferences!.setString(AppConstants.userId, id);
+      }
+
       await sharedPreferences!.setString(AppConstants.token, token);
     } catch (e) {
       rethrow;

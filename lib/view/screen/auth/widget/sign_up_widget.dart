@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sixvalley_ecommerce/data/model/body/register_model.dart';
 import 'package:flutter_sixvalley_ecommerce/helper/email_checker.dart';
@@ -45,6 +46,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
   RegisterModel register = RegisterModel();
   bool isEmailVerified = false;
+  String? _fcmToken = "";
 
   addUser() async {
     if (_formKey!.currentState!.validate()) {
@@ -107,6 +109,8 @@ class SignUpWidgetState extends State<SignUpWidget> {
         register.email = _emailController.text;
         register.phone = phoneNumber;
         register.password = _passwordController.text;
+        register.fcmToken =  _fcmToken;
+
         await Provider.of<AuthProvider>(context, listen: false)
             .registration(register, route);
       }
@@ -184,7 +188,11 @@ class SignUpWidgetState extends State<SignUpWidget> {
                 .configModel!
                 .countryCode!)
         .dialCode;
-
+    FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+    _firebaseMessaging.getToken().then((token){
+      _fcmToken = token;
+      print("token auth $token");
+    });
     _formKey = GlobalKey<FormState>();
   }
 

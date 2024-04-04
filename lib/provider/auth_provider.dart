@@ -132,6 +132,7 @@ class AuthProvider with ChangeNotifier {
         }
 
       }
+
       if(token != null && token.isNotEmpty){
         authRepo!.saveUserToken(token);
         await authRepo!.updateToken();
@@ -184,9 +185,9 @@ class AuthProvider with ChangeNotifier {
           print(e);
         }
       }
-
+      String userId = map["data"]["id"].toString();
       if(token != null && token.isNotEmpty){
-        authRepo!.saveUserToken(token);
+        authRepo!.saveUserToken(token,id: userId);
         await authRepo!.updateToken();
       }
 
@@ -270,6 +271,7 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
     ResponseModel responseModel;
     if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
+      String userId = apiResponse.response!.data["data"]["id"].toString();
       authRepo!.saveUserToken(apiResponse.response!.data['token']);
       await authRepo!.updateToken();
       responseModel = ResponseModel('Successful', true);

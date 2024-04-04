@@ -9,6 +9,7 @@ import 'package:flutter_sixvalley_ecommerce/view/basewidget/custom_app_bar.dart'
 import 'package:flutter_sixvalley_ecommerce/view/basewidget/custom_loader.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/dashboard/dashboard_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/view/screen/tracking/painter/line_dashed_painter.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class TrackingResultScreen extends StatelessWidget {
@@ -58,23 +59,132 @@ class TrackingResultScreen extends StatelessWidget {
                             color: ColorResources.getPrimary(context),),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                // Steppers
+                          // ListView.builder(
+                          //   itemCount: 4, // Adjust the number of items as needed
+                          //   itemBuilder: (context, index) {
+                          //     String? title;
+                          //     Color? color;
+                          //
+                          //     // Determine title and color based on index and status
+                          //     switch (index) {
+                          //       case 0:
+                          //         title = status == 'pending'
+                          //             ? getTranslated('processing', context)
+                          //             : getTranslated('ORDER_PLACED_PREPARING', context);
+                          //         color = ColorResources.getHarlequin(context);
+                          //         break;
+                          //       case 1:
+                          //         title = status == 'pending'
+                          //             ? getTranslated('pending', context)
+                          //             : status == 'confirmed'
+                          //             ? getTranslated('processing', context)
+                          //             : getTranslated('ORDER_PICKED_SENDING', context);
+                          //         color = ColorResources.getCheris(context);
+                          //         break;
+                          //       case 2:
+                          //         title = status == 'pending'
+                          //             ? getTranslated('pending', context)
+                          //             : status == 'confirmed'
+                          //             ? getTranslated('pending', context)
+                          //             : status == 'processing'
+                          //             ? getTranslated('processing', context)
+                          //             : getTranslated('RECEIVED_LOCAL_WAREHOUSE', context);
+                          //         color = ColorResources.getColombiaBlue(context);
+                          //         break;
+                          //       case 3:
+                          //         title = status == 'pending'
+                          //             ? getTranslated('pending', context)
+                          //             : status == 'confirmed'
+                          //             ? getTranslated('pending', context)
+                          //             : status == 'processing'
+                          //             ? getTranslated('pending', context)
+                          //             : status == 'out_for_delivery'
+                          //             ? getTranslated('processing', context)
+                          //             : getTranslated('DELIVERED', context);
+                          //         color = Theme.of(context).primaryColor;
+                          //         break;
+                          //       default:
+                          //         title = '';
+                          //         color = Colors.transparent;
+                          //     }
+                          //
+                          //     return CustomStepper(
+                          //       title: title,
+                          //       color: color,
+                          //       isLastItem: index == 3,
+                          //     );
+                          //   },
+                          // )
+
+
+                          ///-----Stepper
+
+                          // ListView.builder(
+                          //   shrinkWrap: true,
+                          //
+                          //   itemCount: tracking.trackingModel!.orderStatusHistory!.length, // Adjust the number of items as needed
+                          //   itemBuilder: (context, index) {
+                          //     return
+                          //
+                          //
+                          //
+                          //
+                          //       CustomStepper(
+                          //       title:
+                          //       tracking.trackingModel!.orderStatusHistory![index].status == 'delivered'
+                          //           ? getTranslated('DELIVERED', context)
+                          //           : tracking.trackingModel!.orderStatusHistory![index].status == 'confirmed'
+                          //           ?
+                          //
+                          //       getTranslated('ORDER_PICKED_SENDING', context)
+                          //           : tracking.trackingModel!.orderStatusHistory![index].status == 'processing'
+                          //           ? getTranslated('RECEIVED_LOCAL_WAREHOUSE', context)
+                          //           : tracking.trackingModel!.orderStatusHistory![index].status == 'out_for_delivery'
+                          //           ? "Out for Delivery"
+                          //           : getTranslated('pending', context),
+                          //       color:   tracking.trackingModel!.orderStatusHistory![index].status == 'delivered'
+                          //           ?     Theme.of(context).primaryColor
+                          //           : tracking.trackingModel!.orderStatusHistory![index].status == 'confirmed'
+                          //           ?  ColorResources.getColombiaBlue(context)
+                          //           : tracking.trackingModel!.orderStatusHistory![index].status == 'processing'
+                          //           ?  ColorResources.getCheris(context)
+                          //           : tracking.trackingModel!.orderStatusHistory![index].status == 'out_for_delivery'
+                          //           ?  ColorResources.getHarlequin(context)
+                          //           :  Theme.of(context).primaryColor,
+                          //
+                          //       timeModify:DateFormat('EEEE dd, MM, yyyy').format(DateTime.parse(tracking.trackingModel!.orderStatusHistory![index].createdAt!).toLocal()),
+                          //
+                          //       isLastItem:index == tracking.trackingModel!.orderStatusHistory!.length - 1 ? true : false ,
+                          //     );
+                          //   },
+                          // )
+
+///===========================
+
+                          // Steppers
                           CustomStepper(title: status == 'pending' ?
                           getTranslated('processing', context) : getTranslated('ORDER_PLACED_PREPARING', context),
-                              color: ColorResources.getHarlequin(context)),
+                              color: ColorResources.getHarlequin(context),
+                            timeModify:  tracking.trackingModel!.orderStatusHistory!.isNotEmpty ? DateFormat('EEEE dd, MM, yyyy').format(DateTime.parse(tracking.trackingModel!.orderStatusHistory![0].createdAt!).toLocal()):"",
+                          ),
 
 
                           CustomStepper(title: status == 'pending' ?
                           getTranslated('pending', context) :
                           status == 'confirmed' ? getTranslated('processing', context) :
-                          getTranslated('ORDER_PICKED_SENDING', context), color: ColorResources.getCheris(context)),
+                          getTranslated('ORDER_PICKED_SENDING', context), color: ColorResources.getCheris(context),
+                          timeModify:  tracking.trackingModel!.orderStatusHistory!.length == 2 ? DateFormat('EEEE dd, MM, yyyy').format(DateTime.parse(tracking.trackingModel!.orderStatusHistory![1].createdAt!).toLocal()):"",
+                          ),
 
 
                           CustomStepper(title: status == 'pending' ?
                           getTranslated('pending', context) :
                           status == 'confirmed' ? getTranslated('pending', context) :
                           status == 'processing' ? getTranslated('processing', context) :
-                          getTranslated('RECEIVED_LOCAL_WAREHOUSE', context), color: ColorResources.getColombiaBlue(context)),
+                          getTranslated('RECEIVED_LOCAL_WAREHOUSE', context), color: ColorResources.getColombiaBlue(context),
+                            timeModify: tracking.trackingModel!.orderStatusHistory!.length == 3 ? DateFormat('EEEE dd, MM, yyyy').format(DateTime.parse(tracking.trackingModel!.orderStatusHistory![2].createdAt!).toLocal()):"",
+
+                          ),
 
 
                           CustomStepper(title:status == 'pending' ?
@@ -82,12 +192,14 @@ class TrackingResultScreen extends StatelessWidget {
                           getTranslated('pending', context) : status == 'processing' ?
                           getTranslated('pending', context) : status == 'out_for_delivery' ?
                           getTranslated('processing', context) : getTranslated('DELIVERED', context),
-                              color: Theme.of(context).primaryColor, isLastItem: true),
-                              ],
-                            ),
+                              color: Theme.of(context).primaryColor, isLastItem: true,
+                            timeModify: tracking.trackingModel!.orderStatusHistory!.length == 4 ? DateFormat('EEEE dd, MM, yyyy').format(DateTime.parse(tracking.trackingModel!.orderStatusHistory![3].createdAt!).toLocal()):"",
                           ),
                         ],
-                      ) :
+                      ),
+                    ),
+                  ],
+                ) :
 
                 status == AppConstants.failed ?
                 const Center(child: Text('Failed')) : status == AppConstants.returned ?
@@ -105,7 +217,7 @@ class TrackingResultScreen extends StatelessWidget {
             child: TextButton(
               style: TextButton.styleFrom(padding: const EdgeInsets.all(0)),
               onPressed: () =>
-                Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const DashBoardScreen()), (route) => false),
+                  Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const DashBoardScreen()), (route) => false),
               child: Container(width: double.infinity,
                 alignment: Alignment.center,
                 child: Text(getTranslated('ORDER_MORE', context)!,
@@ -123,9 +235,10 @@ class TrackingResultScreen extends StatelessWidget {
 
 class CustomStepper extends StatelessWidget {
   final String? title;
+  final String? timeModify;
   final Color color;
   final bool isLastItem;
-  const CustomStepper({Key? key, required this.title, required this.color, this.isLastItem = false}) : super(key: key);
+  const CustomStepper({Key? key, required this.title, required this.color, this.isLastItem = false, this.timeModify}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -147,15 +260,21 @@ class CustomStepper extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                 child: CircleAvatar(backgroundColor: myColor, radius: 10.0),
               ),
-              Text(title!, style: titilliumRegular)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title!, style: titilliumBold),
+                  Text(timeModify!, style: titilliumRegular),
+                ],
+              )
             ],
           ),
           isLastItem
               ? const SizedBox.shrink()
               : Padding(
-                  padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeLarge),
-                  child: CustomPaint(painter: LineDashedPainter(myColor)),
-                ),
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeLarge),
+            child: CustomPaint(painter: LineDashedPainter(myColor)),
+          ),
         ],
       ),
     );

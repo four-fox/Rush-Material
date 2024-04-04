@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sixvalley_ecommerce/data/model/body/login_model.dart';
 import 'package:flutter_sixvalley_ecommerce/localization/language_constrants.dart';
@@ -30,7 +31,7 @@ class SignInWidgetState extends State<SignInWidget> {
   TextEditingController? _emailController;
   TextEditingController? _passwordController;
   GlobalKey<FormState>? _formKeyLogin;
-
+  String? _fcmToken = "";
   @override
   void initState() {
     super.initState();
@@ -39,6 +40,12 @@ class SignInWidgetState extends State<SignInWidget> {
     _passwordController = TextEditingController();
     _emailController!.text = (Provider.of<AuthProvider>(context, listen: false).getUserEmail());
     _passwordController!.text = (Provider.of<AuthProvider>(context, listen: false).getUserPassword());
+
+    FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
+    _firebaseMessaging.getToken().then((token){
+      _fcmToken = token;
+      print("token auth $token");
+    });
   }
 
   @override
@@ -55,6 +62,7 @@ class SignInWidgetState extends State<SignInWidget> {
   void loginUser() async {
     if (_formKeyLogin!.currentState!.validate()) {
       _formKeyLogin!.currentState!.save();
+
 
       String email = _emailController!.text.trim();
       String password = _passwordController!.text.trim();
@@ -77,6 +85,7 @@ class SignInWidgetState extends State<SignInWidget> {
           Provider.of<AuthProvider>(context, listen: false).clearUserEmailAndPassword();
         }
 
+        loginBody.fcmToken = _fcmToken;
         loginBody.email = email;
         loginBody.password = password;
         await Provider.of<AuthProvider>(context, listen: false).login(loginBody, route);

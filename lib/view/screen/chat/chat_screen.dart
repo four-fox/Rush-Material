@@ -25,8 +25,13 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void initState() {
-    Provider.of<ChatProvider>(context, listen: false).getMessageList( context, widget.id, 1);
+
     super.initState();
+    Provider.of<ChatProvider>(context, listen: false).getMessageList( context, widget.id, 1);
+    Future.delayed(const Duration(milliseconds:  2000),() {
+      scrollController.jumpTo(scrollController.position.maxScrollExtent);
+      Provider.of<ChatProvider>(context, listen: false).isChatBoolValue(true);
+    });
   }
 
   @override
@@ -40,12 +45,20 @@ class _ChatScreenState extends State<ChatScreen> {
         backgroundColor: ColorResources.getIconBg(context),
         body: Consumer<ChatProvider>(
             builder: (context, chatProvider,child) {
+
+
             return Column(children: [
-              CustomAppBar(title: widget.name),
+              CustomAppBar(title: widget.name,isBackButtonExist: true,onBackPressed:(){
+                chatProvider.isChatBoolValue(false);
+                Navigator.pop(context);
+
+                } ,
+              ),
 
               chatProvider.messageModel != null? (chatProvider.messageModel!.message != null && chatProvider.messageModel!.message!.isNotEmpty)?
               Expanded(
-                child:  SingleChildScrollView(controller: scrollController,
+                child:  SingleChildScrollView(
+                    controller: scrollController,
                     child: Padding(padding:  const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                       child: PaginatedListView(
                         reverse: true,
@@ -112,8 +125,10 @@ class _ChatScreenState extends State<ChatScreen> {
                                 MessageBody messageBody = MessageBody(id : widget.id,  message: _controller.text);
                                 Provider.of<ChatProvider>(context, listen: false).sendMessage(messageBody, context).then((value){
                                   _controller.text = '';
-                                  scrollController.jumpTo(scrollController.position.maxScrollExtent);
 
+                                  Future.delayed(const Duration(milliseconds:  500),() {
+                                    scrollController.jumpTo(scrollController.position.maxScrollExtent);
+                                  });
                                 });
 
                               }
@@ -136,7 +151,9 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
       ),
     );
+
   }
+
 }
 
 

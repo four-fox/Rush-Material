@@ -4,6 +4,10 @@ import 'package:provider/provider.dart';
 
 class PriceConverter {
   static String convertPrice(BuildContext context, double? price, {double? discount, String? discountType}) {
+    print("price is $price");
+    print("Config is ${Provider.of<SplashProvider>(context, listen: false).configModel}");
+    print("Currency is ${Provider.of<SplashProvider>(context, listen: false).myCurrency}");
+    print("Currency is ${Provider.of<SplashProvider>(context, listen: false).myCurrency!.exchangeRate}");
     if(discount != null && discountType != null){
       if(discountType == 'amount' || discountType == 'flat') {
         price = price! - discount;
@@ -11,7 +15,7 @@ class PriceConverter {
         price = price! - ((discount / 100) * price);
       }
     }
-    bool singleCurrency = Provider.of<SplashProvider>(context, listen: false).configModel!.currencyModel == 'single_currency';
+    bool singleCurrency = Provider.of<SplashProvider>(context, listen: false).configModel!.currencyModel == 'single_currency' ;
     bool inRight = Provider.of<SplashProvider>(context, listen: false).configModel!.currencySymbolPosition == 'right';
 
     return '${inRight ? '' : Provider.of<SplashProvider>(context, listen: false).myCurrency!.symbol}'

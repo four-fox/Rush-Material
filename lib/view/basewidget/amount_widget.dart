@@ -14,7 +14,7 @@ class AmountWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         Text(title!, style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-        Text(amount, style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
+        Text(amount??"", style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
       ]),
     );
   }

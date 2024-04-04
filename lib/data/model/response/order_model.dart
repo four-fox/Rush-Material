@@ -25,7 +25,7 @@ class OrderModel {
   String? _thirdPartyServiceName;
   String? _thirdPartyTrackingId;
   DeliveryMan? _deliveryMan;
-
+  List<OrderHistoryStatus>? _orderStatusHistory;
 
   OrderModel(
       {int? id,
@@ -53,7 +53,8 @@ class OrderModel {
         String? extraDiscountType,
         String? thirdPartyServiceNam,
         String? thirdPartyTrackingId,
-        DeliveryMan? deliveryMan
+        DeliveryMan? deliveryMan,
+        List<OrderHistoryStatus>?  orderStatusHistory,
       }) {
     _id = id;
     _customerId = customerId;
@@ -93,7 +94,9 @@ class OrderModel {
     if (deliveryMan != null) {
       _deliveryMan = deliveryMan;
     }
-
+    if (orderStatusHistory != null) {
+      _orderStatusHistory = orderStatusHistory;
+    }
   }
 
   int? get id => _id;
@@ -122,6 +125,7 @@ class OrderModel {
   String? get  thirdPartyServiceName => _thirdPartyServiceName;
   String? get  thirdPartyTrackingId => _thirdPartyTrackingId;
   DeliveryMan? get deliveryMan => _deliveryMan;
+  List<OrderHistoryStatus>? get orderStatusHistory => _orderStatusHistory;
 
   OrderModel.fromJson(Map<String, dynamic> json) {
     _id = json['id'];
@@ -162,8 +166,15 @@ class OrderModel {
     if(json['third_party_delivery_tracking_id']!=null && json['third_party_delivery_tracking_id']!= ""){
       _thirdPartyTrackingId = json['third_party_delivery_tracking_id'];
     }
-    _deliveryMan = json['delivery_man'] != null
-        ? DeliveryMan.fromJson(json['delivery_man'])
+
+    if(json['delivery_man'] != null){
+      _deliveryMan =  DeliveryMan.fromJson(json['delivery_man']);
+    }
+
+
+    _orderStatusHistory = json['order_status_history'] != null
+        ? List<OrderHistoryStatus>.from(json['order_status_history']
+        .map((x) => OrderHistoryStatus.fromJson(x)))
         : null;
   }
 
@@ -201,6 +212,12 @@ class OrderModel {
     if (_deliveryMan != null) {
       data['delivery_man'] = _deliveryMan!.toJson();
     }
+
+    if (_orderStatusHistory != null) {
+      data['order_status_history'] =
+          orderStatusHistory!.map((e) => e.toJson()).toList();
+    }
+
 
     return data;
   }
@@ -447,6 +464,57 @@ class DeliveryMan {
     data['phone'] = _phone;
     data['email'] = _email;
     data['image'] = _image;
+    return data;
+  }
+}
+
+
+
+
+class OrderHistoryStatus {
+  int? id;
+  int? orderId;
+  int? userId;
+  String? userType;
+  String? status;
+  String? cause;
+  String? createdAt;
+  String? updatedAt;
+
+  OrderHistoryStatus({
+    this.id,
+    this.orderId,
+    this.userId,
+    this.userType,
+    this.status,
+    this.cause,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory OrderHistoryStatus.fromJson(Map<String, dynamic> json) {
+    return OrderHistoryStatus(
+      id: json['id'],
+      orderId: json['order_id'],
+      userId: json['user_id'],
+      userType: json['user_type'],
+      status: json['status'],
+      cause: json['cause'],
+      createdAt: json['created_at'],
+      updatedAt: json['updated_at'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['order_id'] = orderId;
+    data['user_id'] = userId;
+    data['user_type'] = userType;
+    data['status'] = status;
+    data['cause'] = cause;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

@@ -32,6 +32,14 @@ class _InboxScreenState extends State<InboxScreen> {
     if(isFirstTime) {
       if(!isGuestMode) {
         Provider.of<ChatProvider>(context, listen: false).getChatList(context, 1);
+
+        if( Provider.of<ChatProvider>(context, listen: false).socket != null){
+          Provider.of<ChatProvider>(context, listen: false).soceketOff();
+        }
+        Provider.of<ChatProvider>(context, listen: false).socketConnect();
+        Future.delayed(const Duration(milliseconds:  1000),() {
+          Provider.of<ChatProvider>(context, listen: false).isChatBoolValue(false);
+        });
       }
       isFirstTime = false;
     }
@@ -39,10 +47,9 @@ class _InboxScreenState extends State<InboxScreen> {
   }
 
 
-
-
   @override
   Widget build(BuildContext context) {
+    Provider.of<ChatProvider>(context, listen: false).isContextValue(context);
     return Scaffold(
       backgroundColor: ColorResources.getIconBg(context),
       body: Column(children: [
@@ -70,6 +77,8 @@ class _InboxScreenState extends State<InboxScreen> {
               },
               child: Consumer<ChatProvider>(
                 builder: (context, chatProvider, child) {
+                  // Provider.of<ChatProvider>(context, listen: false).isChatBoolValue(false);
+
                   return !chatProvider.isLoading? chatProvider.chatList!.isNotEmpty ?
                   ListView.builder(
                     itemCount: chatProvider.chatList!.length,
