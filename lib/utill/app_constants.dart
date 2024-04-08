@@ -7,8 +7,8 @@ class AppConstants {
   static const String companyName = 'Rush';
   // static const String baseUrl = 'https://rush.gologonow.app';
   // static const String baseUrl = 'http://18.217.50.199';
-  static const String baseUrl = 'http://rushmaterials.com';
-  static const String socketUrl = 'http://18.217.50.199:8011';
+  static const String baseUrl = 'https://rushmaterials.com';
+  static const String socketUrl = 'http://45.85.146.219:8011';
   static const String loginUri = '/api/v3/seller/auth/login';
   static const String configUri = '/api/v1/config';
   static const String sellerUri = '/api/v3/seller/seller-info';
