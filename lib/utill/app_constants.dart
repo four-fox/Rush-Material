@@ -6,8 +6,8 @@ class AppConstants {
   // static const String baseUrl = 'https://6valley.6amtech.com';
   // static const String baseUrl = 'https://rush.gologonow.app';
   // static const String baseUrl = 'http://18.217.50.199';
-  static const String baseUrl = 'http://rushmaterials.com';
-  static const String socketUrl = 'http://18.217.50.199:8011';
+  static const String baseUrl = 'https://rushmaterials.com';
+  static const String socketUrl = 'http://45.85.146.219:8011';
   static const String userId = 'userId';
   static const String name = 'name';
   static const String categoriesUri = '/api/v1/categories';
