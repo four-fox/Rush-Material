@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart' as form;
 // import 'package:firebase_messaging/firebase_messaging.dart';
@@ -9,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixvalley_delivery_boy/data/api/api_client.dart';
 import 'package:sixvalley_delivery_boy/data/model/response/userinfo_model.dart';
 import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
+import 'package:http_parser/http_parser.dart';
 
 class AuthRepo {
   final ApiClient apiClient;
@@ -21,7 +23,7 @@ class AuthRepo {
         {"country_code": countryCode, "phone": phone, "password": password,"fcm_token": fcmToken});
   }
 
-  Future<http.StreamedResponse> SignUp(
+  Future SignUp(
       {fcmToken,
       profilePic,
       fName,
@@ -46,6 +48,7 @@ class AuthRepo {
             'identity_image[]',
             pickedFileIdentity.readAsBytes().asStream(),
             pickedFileIdentity.lengthSync(),
+            contentType: MediaType("image", pickedFileIdentity.path.split('.').last),
             filename: pickedFileIdentity.path.split('/').last));
       }
     }
@@ -68,14 +71,15 @@ class AuthRepo {
       "password": password,
       "confirm_password": confirmPassword,
       "identity_type": identityType,
+      "identity_number": identityNumber,
       "address": address
     });
 
-    request.fields.addAll(_fields);
+    request.  fields.addAll(_fields);
     if (kDebugMode) {
       print('========>$profilePic/${_fields.toString()}');
     }
-    http.StreamedResponse response = await request.send();
+    final response = await http.post( Uri.parse('${AppConstants.baseUri}${AppConstants.signupUri}',),headers: request.headers,body: _fields);
     return response;
 
     // return await apiClient.postData(AppConstants.signupUri,
@@ -89,6 +93,7 @@ class AuthRepo {
     http.MultipartRequest request = http.MultipartRequest('POST',
         Uri.parse('${AppConstants.baseUri}${AppConstants.profileUpdateUri}'));
     request.headers.addAll(<String, String>{'Authorization': 'Bearer $token'});
+    // request.headers.addAll(<String, String>{'Authorization': 'Bearer r6xmCXl8nVFDJmn0GbQ3dkE3JPeJ6NoJ1VsxSWNvYEjDngThU8'});
     if (file != null) {
       request.files.add(http.MultipartFile(
           'image', file.readAsBytes().asStream(), file.lengthSync(),

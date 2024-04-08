@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixvalley_delivery_boy/controller/menu_controller.dart';
 import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
 import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
@@ -12,6 +13,9 @@ import 'package:sixvalley_delivery_boy/view/screens/home/widget/earn_statement_w
 import 'package:sixvalley_delivery_boy/view/screens/home/widget/ongoing_order_card_widget.dart';
 import 'package:sixvalley_delivery_boy/view/screens/home/widget/trip_status_widget.dart';
 import 'package:sixvalley_delivery_boy/view/screens/order/widget/permission_dialog.dart';
+
+import '../../../controller/auth_controller.dart';
+import '../../../utill/app_constants.dart';
 
 class HomeScreen extends StatefulWidget {
   final Function(int index) onTap;
@@ -30,11 +34,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
   }
 
+ Future getToken()async{
+    SharedPreferences? sharedPreferences = await SharedPreferences.getInstance();
+    // String token =  sharedPreferences.getString(AppConstants.token)!;
+    print("getter Token : ${sharedPreferences.getKeys()}");
+  }
   @override
   void initState() {
     _checkPermission(context);
     _loadData(context);
-
+    getToken();
     super.initState();
   }
 

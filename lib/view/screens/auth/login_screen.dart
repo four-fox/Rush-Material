@@ -38,15 +38,15 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     super.initState();
 
-    if(GetPlatform.isAndroid ){
+    // if(GetPlatform.isAndroid ){
       FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
       _firebaseMessaging.getToken().then((token){
         _fcmToken = token;
         print("token auth $token");
       });
-    }else{
-      _fcmToken = "ReplaceableString";
-    }
+    // }else{
+    //   _fcmToken = "ReplaceableString";
+    // }
 
 
 

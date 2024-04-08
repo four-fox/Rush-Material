@@ -149,11 +149,12 @@ class GeneralInfo extends StatelessWidget {
                   Padding(
                     padding:  EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
                     child: Row(children: [
+                      profileController.profileModel!.identityImage!.isNotEmpty?
                       Expanded(child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)),
                         child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault),
-                          child: CustomImage(image: '${Get.find<SplashController>().baseUrls!.deliverymanImageUrl}/${profileController.profileModel!.identityImage![0]}' , height: 120)),)),
+                          child: CustomImage(image: '${Get.find<SplashController>().baseUrls!.deliverymanImageUrl}/${profileController.profileModel!.identityImage![0]}' , height: 120)),)):SizedBox(),
                       SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                       profileController.profileModel!.identityImage!.length>1?

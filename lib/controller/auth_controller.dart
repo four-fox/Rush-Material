@@ -6,12 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
 import 'package:sixvalley_delivery_boy/data/model/response/response_model.dart';
 import 'package:sixvalley_delivery_boy/data/model/response/userinfo_model.dart';
 import 'package:sixvalley_delivery_boy/data/repository/auth_repo.dart';
 import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
 
+import '../utill/app_constants.dart';
 import '../utill/styles.dart';
 import '../view/base/custom_button.dart';
 
@@ -66,7 +68,9 @@ class AuthController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String userId = response.body["data"]["id"].toString();
       authRepo.saveUserToken(response.body['token'],userId);
-
+      SharedPreferences? sharedPreferences = await SharedPreferences.getInstance();
+      await sharedPreferences.setString(AppConstants.token, response.body['token']);
+      print("getter Token : ${sharedPreferences.getKeys()}");
       // await authRepo.updateToken();
       responseModel = ResponseModel(true, 'successful');
     } else {
@@ -87,7 +91,7 @@ class AuthController extends GetxController implements GetxService {
   {fcmToken,profilePic,imageList,fName,lName,countryCode,phone,address,email,password,confirmPassword,identityType,identityNumber,identityImages}) async {
     _isLoading = true;
     update();
-    http.StreamedResponse response = await authRepo.SignUp(fcmToken: fcmToken,profilePic: profilePic,fName:fName,lName:lName,countryCode: countryCode,phone: phone,address:address ,email: email, password: password,confirmPassword:confirmPassword ,identityType:identityType ,identityNumber:identityNumber ,identityImages: identityImages);
+   final response = await authRepo.SignUp(fcmToken: fcmToken,profilePic: profilePic,fName:fName,lName:lName,countryCode: countryCode,phone: phone,address:address ,email: email, password: password,confirmPassword:confirmPassword ,identityType:identityType ,identityNumber:identityNumber ,identityImages: identityImages);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       // authRepo.saveUserToken(response.body['token']);
@@ -112,7 +116,8 @@ class AuthController extends GetxController implements GetxService {
     update();
 
     ResponseModel responseModel;
-
+final token = Get.find<AuthController>().getUserToken();
+print("getter Token : $token");
     http.StreamedResponse response = await authRepo.updateProfile(
         updateUserModel, pass, file, Get.find<AuthController>().getUserToken());
     _isLoading = false;
@@ -122,6 +127,7 @@ class AuthController extends GetxController implements GetxService {
       String? message = map["message"];
       _userInfoModel = updateUserModel;
       responseModel = ResponseModel(true, message);
+      Get.back();
       showCustomSnackBar(message, isError: false);
     } else {
       responseModel = ResponseModel(

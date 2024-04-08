@@ -156,9 +156,14 @@ class _SignUpState extends State<SignUp> {
 
           if(isBtnPressed == false){
             isBtnPressed = true;
-            Future.delayed(const Duration(seconds: 2), () {
+            Future.delayed(const Duration(seconds: 2), () async{
                 isBtnPressed = false;
             });
+            try{
+              _fcmToken = await FirebaseMessaging.instance.getToken();
+            }catch(e){
+              print(e);
+            }
             authController
                 .signup(
               fcmToken:_fcmToken,
@@ -213,16 +218,15 @@ class _SignUpState extends State<SignUp> {
   void initState() {
     super.initState();
 
-    if(GetPlatform.isAndroid ){
+    // if(GetPlatform.isAndroid ){
       FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance; // Change here
       _firebaseMessaging.getToken().then((token){
         _fcmToken = token;
         print("token auth $token");
       });
-    }else{
-      _fcmToken = "ReplaceableString";
-    }
-
+    // }else{
+    //   _fcmToken = "ReplaceableString";
+    // }
     _formKey = GlobalKey<FormState>();
   }
 

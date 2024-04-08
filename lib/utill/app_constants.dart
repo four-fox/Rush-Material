@@ -9,7 +9,7 @@ class AppConstants {
   static const String polylineMapKey = 'MAP_KEY';
   // static const String baseUri = 'https://rush.gologonow.app';
   static const String baseUri = 'https://rushmaterials.com';
-  static const String socketUrl = 'http://18.217.50.199:8011';
+  static const String socketUrl = 'http://45.85.146.219:8011';
   static const String profileUri = '/api/v2/delivery-man/info';
   static const String configUri = '/api/v1/config';
   static const String loginUri = '/api/v2/delivery-man/auth/login';
