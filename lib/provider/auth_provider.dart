@@ -52,6 +52,9 @@ class AuthProvider with ChangeNotifier {
   FocusNode shopNameNode = FocusNode();
   FocusNode shopAddressNode = FocusNode();
 
+  change(){
+    _isLoading = false;
+  }
   Future<ApiResponse> login(BuildContext context,
       {fcmToken,String? emailAddress, String? password}) async {
     _isLoading = true;
@@ -305,8 +308,8 @@ class AuthProvider with ChangeNotifier {
           isError: false);
     } else {
       _isLoading = false;
-      print(json.decode(response.response!.data)['message'][0]['message']);
-      showCustomSnackBar(json.decode(response.response!.data)['message'][0]['message'], Get.context!);
+      print(json.decode(response.response!.data)['message'] is List? json.decode(response.response!.data)['message'][0]['message']:json.decode(response.response!.data)['message']);
+      showCustomSnackBar(json.decode(response.response!.data)['message'] is List? json.decode(response.response!.data)['message'][0]['message']:json.decode(response.response!.data)['message'], Get.context!);
     }
     _isLoading = false;
     notifyListeners();

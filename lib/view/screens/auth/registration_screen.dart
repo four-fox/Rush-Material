@@ -102,6 +102,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> with TickerProv
 
       bottomNavigationBar: Consumer<AuthProvider>(
           builder: (context, authProvider, _) {
+          // authProvider.change();
             return Column(mainAxisSize: MainAxisSize.min,
               children: [
                 LinearPercentIndicator(

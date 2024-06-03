@@ -35,6 +35,8 @@ class ShopRepo {
   Future<http.StreamedResponse> updateShop(ShopModel userInfoModel,  File? file, XFile? shopBanner, XFile? secondaryBanner) async {
     http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse('${AppConstants.baseUrl}${AppConstants.shopUpdate}'));
     request.headers.addAll(<String,String>{'Authorization': 'Bearer ${Provider.of<AuthProvider>(Get.context!, listen: false).getUserToken()}'});
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
+
     if(file != null) {
       request.files.add(http.MultipartFile('logo', file.readAsBytes().asStream(), file.lengthSync(), filename: file.path.split('/').last));
     }

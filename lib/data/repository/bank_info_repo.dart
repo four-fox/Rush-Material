@@ -36,7 +36,7 @@ class BankInfoRepo {
   Future<http.StreamedResponse> updateBank(SellerModel userInfoModel, SellerBody seller, String token) async {
     http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse('${AppConstants.baseUrl}${AppConstants.sellerAndBankUpdate}'));
     request.headers.addAll(<String,String>{'Authorization': 'Bearer $token'});
-
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
     Map<String, String> fields = {};
     fields.addAll(<String, String>{
       '_method': 'put', 'bank_name': userInfoModel.bankName!, 'branch': userInfoModel.branch!,

@@ -97,6 +97,7 @@ class SellerRepo {
       'Authorization':
           'Bearer ${Provider.of<AuthProvider>(context, listen: false).getUserToken()}'
     });
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
     if (Platform.isAndroid || Platform.isIOS && imageForUpload.image != null) {
       File file = File(imageForUpload.image!.path);
       request.files.add(http.MultipartFile(
@@ -227,6 +228,7 @@ class SellerRepo {
         Uri.parse(
             '${AppConstants.baseUrl}${AppConstants.digitalProductUpload}'));
     request.headers.addAll(<String, String>{'Authorization': 'Bearer $token'});
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
     if (filePath != null) {
       Uint8List list = await filePath.readAsBytes();
       var part = http.MultipartFile(
@@ -267,6 +269,7 @@ class SellerRepo {
         Uri.parse(
             '${AppConstants.baseUrl}${AppConstants.digitalProductUploadAfterSell}'));
     request.headers.addAll(<String, String>{'Authorization': 'Bearer $token'});
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
     if (kDebugMode) {
       print('Here is ===>$filePath');
     }

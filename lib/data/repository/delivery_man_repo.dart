@@ -178,6 +178,7 @@ class DeliveryManRepo {
     )
     );
     request.headers.addAll(<String,String>{'Authorization': 'Bearer $token'});
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
     if(profileImage != null) {
       Uint8List list = await profileImage.readAsBytes();
       var part = http.MultipartFile('image', profileImage.readAsBytes().asStream(), list.length, filename: basename(profileImage.path));

@@ -178,17 +178,18 @@ class AuthRepo {
     if (kDebugMode) {
       print('=====> ${request.url.path}\n${request.fields}');
     }
+    request.headers.addAll(<String, String>{"Accept": "application/json"});
+    final response = await http.post(Uri.parse('${AppConstants.baseUrl}${AppConstants.registration}'),headers: request.headers,body: fields);
 
-    http.StreamedResponse response = await request.send();
-    var res = await http.Response.fromStream(response);
-    if (kDebugMode) {
-      print('=====Response body is here==>${res.body}');
-    }
+    // var res = await http.Response.fromStream(response);
+    // if (kDebugMode) {
+    //   print('=====Response body is here==>${res.body}');
+    // }
 
     try {
       return ApiResponse.withSuccess(Response(statusCode: response.statusCode,
           requestOptions: RequestOptions(path: ''),
-          statusMessage: response.reasonPhrase, data: res.body));
+          statusMessage: response.reasonPhrase, data: response.body));
     } catch (e) {
       return ApiResponse.withError(ApiErrorHandler.getMessage(e));
 

@@ -41,11 +41,14 @@ class DioClient {
     CancelToken? cancelToken,
     ProgressCallback? onReceiveProgress,
   }) async {
+    if(options != null){
+      options.headers!.addAll({"Accept": "application/json"});
+    }
     try {
       var response = await dio!.get(
         uri,
         queryParameters: queryParameters,
-        options: options,
+        options: options??Options(headers: {"Accept": "application/json"}),
         cancelToken: cancelToken,
         onReceiveProgress: onReceiveProgress,
       );
@@ -71,8 +74,9 @@ class DioClient {
       var response = await dio!.post(
         uri,
         data: data,
+
         queryParameters: queryParameters,
-        options: options,
+        options: options??Options(headers: {"Accept": "application/json"}),
         cancelToken: cancelToken,
         onSendProgress: onSendProgress,
         onReceiveProgress: onReceiveProgress,
@@ -98,7 +102,7 @@ class DioClient {
         uri,
         data: data,
         queryParameters: queryParameters,
-        options: options,
+        options: options??Options(headers: {"Accept": "application/json"}),
         cancelToken: cancelToken,
         onSendProgress: onSendProgress,
         onReceiveProgress: onReceiveProgress,
@@ -122,7 +126,7 @@ class DioClient {
         uri,
         data: data,
         queryParameters: queryParameters,
-        options: options,
+        options: options??Options(headers: {"Accept": "application/json"}),
         cancelToken: cancelToken,
       );
       return response;
