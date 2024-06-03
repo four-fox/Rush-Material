@@ -74,16 +74,19 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   @override
   void initState() {
     super.initState();
+
     Provider.of<ProfileProvider>(context, listen: false).initAddressList();
-    Provider.of<ProfileProvider>(context, listen: false)
-        .initAddressTypeList(context);
+
+    Provider.of<ProfileProvider>(context, listen: false).initAddressTypeList(context);
+
     Provider.of<CouponProvider>(context, listen: false).removePrevCouponData();
+
     Provider.of<CartProvider>(context, listen: false).getCartDataAPI(context);
-    Provider.of<CartProvider>(context, listen: false)
-        .getChosenShippingMethod(context);
-    _digitalPayment = Provider.of<SplashProvider>(context, listen: false)
-        .configModel!
-        .digitalPayment;
+
+    Provider.of<CartProvider>(context, listen: false).getChosenShippingMethod(context);
+
+    _digitalPayment = Provider.of<SplashProvider>(context, listen: false).configModel!.digitalPayment;
+
     _cod = Provider.of<SplashProvider>(context, listen: false).configModel!.cod;
     _billingAddress = Provider.of<SplashProvider>(context, listen: false)
             .configModel!
@@ -118,8 +121,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       //   PaymentMethod('senang_pay', Images.snangpay),
       // if(_digitalPayment! && Provider.of<SplashProvider>(context, listen: false).configModel!.paymentMethods!.sslCommerzPayment!)
       //   PaymentMethod('ssl_commerz_payment', Images.sslCommerz),
-      // if(_digitalPayment! && Provider.of<SplashProvider>(context, listen: false).configModel!.paymentMethods!.stripe!)
-      //   PaymentMethod('stripe', Images.stripe),
+      if(_digitalPayment! && Provider.of<SplashProvider>(context, listen: false).configModel!.paymentMethods!.stripe!)
+        PaymentMethod('stripe', Images.stripe),
       // if(_digitalPayment! && Provider.of<SplashProvider>(context, listen: false).configModel!.paymentMethods!.flutterwave!)
       //   PaymentMethod('flutterwave', Images.flutterwave),
       // if(_digitalPayment! && Provider.of<SplashProvider>(context, listen: false).configModel!.paymentMethods!.fawryPay!)

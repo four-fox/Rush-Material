@@ -13,7 +13,8 @@ class SplashRepo {
   Future<ApiResponse> getConfig() async {
     try {
       // final response = await dioClient!.get("https://rushmaterials.com/api/v1/config");
-      final response = await dioClient!.get(AppConstants.configUri);
+      final response = await
+      dioClient!.get(AppConstants.configUri);
       return ApiResponse.withSuccess(response);
     } catch (e) {
       return ApiResponse.withError(ApiErrorHandler.getMessage(e));
