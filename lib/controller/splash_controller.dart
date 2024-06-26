@@ -1,8 +1,8 @@
 
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/data/api/api_checker.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/config_model.dart';
-import 'package:sixvalley_delivery_boy/data/repository/splash_repo.dart';
+import 'package:rush_delivery_boy/data/api/api_checker.dart';
+import 'package:rush_delivery_boy/data/model/response/config_model.dart';
+import 'package:rush_delivery_boy/data/repository/splash_repo.dart';
 
 class SplashController extends GetxController implements GetxService {
   final SplashRepo splashRepo;

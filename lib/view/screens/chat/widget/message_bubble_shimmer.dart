@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
 
 
 

@@ -1,4 +1,4 @@
-# sixvalley_delivery_boy
+# rush_delivery_boy
 
 A new Flutter application.
 

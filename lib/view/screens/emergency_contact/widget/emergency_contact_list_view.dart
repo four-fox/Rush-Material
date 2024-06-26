@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/view/base/no_data_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/emergency_contact/widget/emergency_contact_card.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/view/base/no_data_screen.dart';
+import 'package:rush_delivery_boy/view/screens/emergency_contact/widget/emergency_contact_card.dart';
 
 class EmergencyContactListView extends StatelessWidget {
   final ProfileController? profileController;

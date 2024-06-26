@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/color_resources.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_button.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
-import 'package:sixvalley_delivery_boy/view/screens/forget_password/widget/reset_password_widget.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/utill/color_resources.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_button.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/view/screens/forget_password/widget/reset_password_widget.dart';
 
 
 class VerificationScreen extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:get/get_connect/connect.dart';
-import 'package:sixvalley_delivery_boy/data/api/api_client.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/data/api/api_client.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
 
 
 class WalletRepo {

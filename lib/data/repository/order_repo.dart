@@ -1,7 +1,7 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixvalley_delivery_boy/data/api/api_client.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/data/api/api_client.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
 
 class OrderRepo {
   final ApiClient apiClient;

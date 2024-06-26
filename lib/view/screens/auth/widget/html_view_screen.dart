@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_app_bar.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/view/base/custom_app_bar.dart';
 
 class HtmlViewScreen extends StatelessWidget {
   final String title;

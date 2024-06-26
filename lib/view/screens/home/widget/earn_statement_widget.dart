@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
-import 'package:sixvalley_delivery_boy/helper/price_converter.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/calculation_widget.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_image.dart';
-import 'package:sixvalley_delivery_boy/view/screens/wallet/wallet_screen.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/helper/price_converter.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/calculation_widget.dart';
+import 'package:rush_delivery_boy/view/base/custom_image.dart';
+import 'package:rush_delivery_boy/view/screens/wallet/wallet_screen.dart';
 
 class EarnStatementWidget extends StatelessWidget {
   const EarnStatementWidget({Key? key}) : super(key: key);

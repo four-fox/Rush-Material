@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
 
 class CustomLoader extends StatelessWidget {
   final double height;

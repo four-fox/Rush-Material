@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/view/base/confirmation_dialog.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_image.dart';
-import 'package:sixvalley_delivery_boy/view/base/flutter_custom_switch.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/view/base/confirmation_dialog.dart';
+import 'package:rush_delivery_boy/view/base/custom_image.dart';
+import 'package:rush_delivery_boy/view/base/flutter_custom_switch.dart';
 
 class OnlineOfflineButton extends StatelessWidget {
   final bool showProfileImage;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/view/base/paginated_list_view.dart';
-import 'package:sixvalley_delivery_boy/view/screens/review/widget/review_card.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/view/base/paginated_list_view.dart';
+import 'package:rush_delivery_boy/view/screens/review/widget/review_card.dart';
 
 class ReviewListView extends StatelessWidget {
   final ProfileController? profileController;

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/conversation_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/home/home_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/notification/notification_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order_history/order_history_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/profile/profile_screen.dart';
+import 'package:rush_delivery_boy/view/screens/chat/conversation_screen.dart';
+import 'package:rush_delivery_boy/view/screens/home/home_screen.dart';
+import 'package:rush_delivery_boy/view/screens/notification/notification_screen.dart';
+import 'package:rush_delivery_boy/view/screens/order_history/order_history_screen.dart';
+import 'package:rush_delivery_boy/view/screens/profile/profile_screen.dart';
 
 class BottomMenuController extends GetxController implements GetxService {
   int _currentTab = 0;

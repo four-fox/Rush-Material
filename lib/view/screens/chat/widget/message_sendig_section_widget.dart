@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
 
 class MessageSendingSectionWidget extends StatefulWidget {
   final int? userId;

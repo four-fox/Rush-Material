@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/notification_controller.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_loader.dart';
-import 'package:sixvalley_delivery_boy/view/base/no_data_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/notification/widget/notification_card_item.dart';
+import 'package:rush_delivery_boy/controller/notification_controller.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/custom_loader.dart';
+import 'package:rush_delivery_boy/view/base/no_data_screen.dart';
+import 'package:rush_delivery_boy/view/screens/notification/widget/notification_card_item.dart';
 
 
 

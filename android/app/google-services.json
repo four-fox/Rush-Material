@@ -36,6 +36,35 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:680473964147:android:d7d3db084855d7a2cec406",
+        "android_client_info": {
+          "package_name": "com.gologonow.rushDelivery"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "680473964147-4pvhvplq4vfpfhbesc8lq2tuksj6h8ov.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBteVzdCXxrLsjQYMS-Bd0dJoSSBAERttQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "680473964147-4pvhvplq4vfpfhbesc8lq2tuksj6h8ov.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:680473964147:android:f70d415f96f6440dcec406",
         "android_client_info": {
           "package_name": "com.gologonow.rushDeliveryApp"
@@ -68,6 +97,35 @@
         "mobilesdk_app_id": "1:680473964147:android:7ffb703eb21b7737cec406",
         "android_client_info": {
           "package_name": "com.gologonow.rushSeller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "680473964147-4pvhvplq4vfpfhbesc8lq2tuksj6h8ov.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBteVzdCXxrLsjQYMS-Bd0dJoSSBAERttQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "680473964147-4pvhvplq4vfpfhbesc8lq2tuksj6h8ov.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680473964147:android:18e7410e7118189dcec406",
+        "android_client_info": {
+          "package_name": "com.gologonow.rushUserApp"
         }
       },
       "oauth_client": [

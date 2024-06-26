@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/menu_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/color_resources.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/animated_custom_dialog.dart';
-import 'package:sixvalley_delivery_boy/view/base/confirmation_dialog.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_botom_navy_bar.dart';
+import 'package:rush_delivery_boy/controller/menu_controller.dart';
+import 'package:rush_delivery_boy/utill/color_resources.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/animated_custom_dialog.dart';
+import 'package:rush_delivery_boy/view/base/confirmation_dialog.dart';
+import 'package:rush_delivery_boy/view/base/custom_botom_navy_bar.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;

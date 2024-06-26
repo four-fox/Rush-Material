@@ -1,9 +1,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_stepper.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/view/base/custom_stepper.dart';
 
 class TrackingStepperWidget extends StatelessWidget {
   final String? status;

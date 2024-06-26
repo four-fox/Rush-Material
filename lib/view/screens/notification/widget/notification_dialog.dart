@@ -1,9 +1,9 @@
 
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/notifications_model.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/data/model/response/notifications_model.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
 
 
 class NotificationDialog extends StatelessWidget {

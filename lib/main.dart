@@ -9,11 +9,11 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:sixvalley_delivery_boy/theme/dark_theme.dart';
-import 'package:sixvalley_delivery_boy/theme/light_theme.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
-import 'package:sixvalley_delivery_boy/utill/messages.dart';
-import 'package:sixvalley_delivery_boy/view/screens/splash/splash_screen.dart';
+import 'package:rush_delivery_boy/theme/dark_theme.dart';
+import 'package:rush_delivery_boy/theme/light_theme.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/utill/messages.dart';
+import 'package:rush_delivery_boy/view/screens/splash/splash_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'controller/localization_controller.dart';

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/delivery_wise_earned_model.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_model.dart' as order;
-import 'package:sixvalley_delivery_boy/helper/date_converter.dart';
-import 'package:sixvalley_delivery_boy/helper/price_converter.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_action_button.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order/order_details_screen.dart';
+import 'package:rush_delivery_boy/data/model/response/delivery_wise_earned_model.dart';
+import 'package:rush_delivery_boy/data/model/response/order_model.dart' as order;
+import 'package:rush_delivery_boy/helper/date_converter.dart';
+import 'package:rush_delivery_boy/helper/price_converter.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_action_button.dart';
+import 'package:rush_delivery_boy/view/screens/order/order_details_screen.dart';
 
 class EarningStatementCard extends StatelessWidget {
   final Orders? ordersWiseEarned;

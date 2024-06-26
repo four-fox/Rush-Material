@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_model.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/order_model.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order/widget/camera_or_gallery.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order/widget/slider_button.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/screens/order/widget/camera_or_gallery.dart';
+import 'package:rush_delivery_boy/view/screens/order/widget/slider_button.dart';
 import 'package:get/get.dart';
 
 class OrderStatusChangeCustomButton extends StatelessWidget {

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/chat_model.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_loader.dart';
-import 'package:sixvalley_delivery_boy/view/base/no_data_screen.dart';
-import 'package:sixvalley_delivery_boy/view/base/paginated_list_view.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/widget/chat_header.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/widget/conversation_item_card_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/profile/widget/profile_info_widget.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/chat_model.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/custom_loader.dart';
+import 'package:rush_delivery_boy/view/base/no_data_screen.dart';
+import 'package:rush_delivery_boy/view/base/paginated_list_view.dart';
+import 'package:rush_delivery_boy/view/screens/chat/widget/chat_header.dart';
+import 'package:rush_delivery_boy/view/screens/chat/widget/conversation_item_card_widget.dart';
+import 'package:rush_delivery_boy/view/screens/profile/widget/profile_info_widget.dart';
 
 class ConversationScreen extends StatefulWidget {
   const ConversationScreen({Key? key}) : super(key: key);

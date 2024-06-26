@@ -33,6 +33,7 @@ class Images {
   static const String hand = 'assets/image/hand.png';
   static const String lock = 'assets/image/lock.png';
   static const String assigned = 'assets/image/assigned.png';
+  static const String deleteProduct = 'assets/image/delete_product.png';
   static const String completed = 'assets/image/completed.png';
   static const String pending = 'assets/image/pending.png';
   static const String moneyWithdrawal = 'assets/image/uil_money-withdrawal.png';
@@ -94,6 +95,7 @@ class Images {
   static const String userIcon = 'assets/image/user_icon.png';
   static const String pause = 'assets/image/pause.png';
   static const String cancel = 'assets/image/cancel.png';
+  static const String delete = 'assets/image/delete.png';
   static const String statusIcon = 'assets/image/status_icon.png';
   static const String leftBox = 'assets/image/left_box.png';
   static const String rightBox = 'assets/image/right_box.png';

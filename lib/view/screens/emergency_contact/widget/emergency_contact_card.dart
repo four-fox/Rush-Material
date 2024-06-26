@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/emergency_contact_model.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_action_button.dart';
-import 'package:sixvalley_delivery_boy/view/screens/help_and_support/help_and_support_screen.dart';
+import 'package:rush_delivery_boy/data/model/response/emergency_contact_model.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_action_button.dart';
+import 'package:rush_delivery_boy/view/screens/help_and_support/help_and_support_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class EmergencyContactCard extends StatelessWidget {

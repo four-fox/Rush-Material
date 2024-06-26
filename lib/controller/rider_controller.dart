@@ -4,11 +4,11 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/data/repository/rider_repo.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/distance_model.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/data/repository/rider_repo.dart';
+import 'package:rush_delivery_boy/data/model/response/distance_model.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
 
 class RiderController extends GetxController implements GetxService {
   final RiderRepo riderRepo;

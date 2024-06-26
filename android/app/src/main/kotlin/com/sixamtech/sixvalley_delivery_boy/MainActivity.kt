@@ -1,4 +1,4 @@
-package com.gologonow.rushDeliveryApp
+package com.gologonow.rushDelivery
 
 import io.flutter.embedding.android.FlutterActivity
 

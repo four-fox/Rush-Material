@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_loader.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/widget/message_list_view.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/widget/message_sendig_section_widget.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/custom_loader.dart';
+import 'package:rush_delivery_boy/view/screens/chat/widget/message_list_view.dart';
+import 'package:rush_delivery_boy/view/screens/chat/widget/message_sendig_section_widget.dart';
 
 class ChatScreen extends StatefulWidget {
   final int? userId;

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/utill/color_resources.dart';
+import 'package:rush_delivery_boy/utill/color_resources.dart';
 
 ThemeData light = ThemeData(
   fontFamily: 'Rubik',

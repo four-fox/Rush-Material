@@ -9,8 +9,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart' as foundation;
 import 'package:path/path.dart';
 import 'package:http_parser/http_parser.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/error_response.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/data/model/response/error_response.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
 
 class ApiClient extends GetxService {
   final String appBaseUrl;

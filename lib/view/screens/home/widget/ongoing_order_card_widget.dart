@@ -4,14 +4,14 @@ import 'dart:convert';
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_model.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/view/screens/home/widget/on_going_order_header_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/home/widget/receiver_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order/order_details_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order_tracking/order_tracking_screen.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/order_model.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/view/screens/home/widget/on_going_order_header_widget.dart';
+import 'package:rush_delivery_boy/view/screens/home/widget/receiver_widget.dart';
+import 'package:rush_delivery_boy/view/screens/order/order_details_screen.dart';
+import 'package:rush_delivery_boy/view/screens/order_tracking/order_tracking_screen.dart';
 
 class OnGoingOrderWidget extends StatelessWidget {
   final OrderModel? orderModel;

@@ -1,7 +1,7 @@
-name: sixvalley_delivery_boy
+name: rush_delivery_boy
 description: A new Flutter application.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+6
 
 environment:
   sdk: '>=2.18.4 <3.0.0'

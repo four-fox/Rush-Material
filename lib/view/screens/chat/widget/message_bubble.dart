@@ -1,15 +1,15 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/message_model.dart';
-import 'package:sixvalley_delivery_boy/helper/date_converter.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_image.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/message_model.dart';
+import 'package:rush_delivery_boy/helper/date_converter.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_image.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
 
 
 class MessageBubble extends StatelessWidget {

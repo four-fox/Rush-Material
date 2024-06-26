@@ -4,14 +4,14 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/wallet_controller.dart';
-import 'package:sixvalley_delivery_boy/data/api/api_checker.dart';
-import 'package:sixvalley_delivery_boy/data/api/api_client.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_details.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_model.dart';
-import 'package:sixvalley_delivery_boy/data/repository/order_repo.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/controller/wallet_controller.dart';
+import 'package:rush_delivery_boy/data/api/api_checker.dart';
+import 'package:rush_delivery_boy/data/api/api_client.dart';
+import 'package:rush_delivery_boy/data/model/response/order_details.dart';
+import 'package:rush_delivery_boy/data/model/response/order_model.dart';
+import 'package:rush_delivery_boy/data/repository/order_repo.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
 
 class OrderController extends GetxController implements GetxService {
   final OrderRepo orderRepo;

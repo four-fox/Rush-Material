@@ -5,16 +5,16 @@ import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixvalley_delivery_boy/controller/auth_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/screens/auth/login_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/dashboard/dashboard_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/onboard/onboarding_screen.dart';
+import 'package:rush_delivery_boy/controller/auth_controller.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/screens/auth/login_screen.dart';
+import 'package:rush_delivery_boy/view/screens/dashboard/dashboard_screen.dart';
+import 'package:rush_delivery_boy/view/screens/onboard/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -75,7 +75,6 @@ class _SplashScreenState extends State<SplashScreen> {
         Timer(const Duration(seconds: 1), () async {
 
           if (Get.find<AuthController>().isLoggedIn()) {
-            // Get.find<AuthController>().updateToken();
             await Get.find<ProfileController>().getProfile();
             Navigator.of(context).pushReplacement(MaterialPageRoute(
                 builder: (_) => const DashboardScreen(pageIndex: 0)));

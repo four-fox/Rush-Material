@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/onboarding_model.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/data/model/response/onboarding_model.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
 
 class OnBoardingRepo {
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/localization_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_search_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/widget/chat_type_button.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/controller/localization_controller.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/view/base/custom_search_widget.dart';
+import 'package:rush_delivery_boy/view/screens/chat/widget/chat_type_button.dart';
 import 'package:get/get.dart';
 
 class ChatHeader extends StatefulWidget {

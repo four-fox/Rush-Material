@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_model.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_loader.dart';
-import 'package:sixvalley_delivery_boy/view/base/no_data_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/review/widget/filter_button.dart';
-import 'package:sixvalley_delivery_boy/view/screens/review/widget/review_list.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/order_model.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/custom_loader.dart';
+import 'package:rush_delivery_boy/view/base/no_data_screen.dart';
+import 'package:rush_delivery_boy/view/screens/review/widget/filter_button.dart';
+import 'package:rush_delivery_boy/view/screens/review/widget/review_list.dart';
 
 class ReviewScreen extends StatefulWidget {
   final OrderModel? orderModel;

@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/rider_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_model.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order_tracking/widget/expendale_bottom_sheet.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/controller/rider_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/order_model.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/screens/order_tracking/widget/expendale_bottom_sheet.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   final OrderModel? orderModel;

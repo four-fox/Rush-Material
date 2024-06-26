@@ -1,4 +1,4 @@
-import 'package:sixvalley_delivery_boy/data/model/response/product_model.dart';
+import 'package:rush_delivery_boy/data/model/response/product_model.dart';
 
 class OrderDetailsModel {
   int? _id;

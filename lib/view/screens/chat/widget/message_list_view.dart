@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
-import 'package:sixvalley_delivery_boy/view/base/paginated_list_view.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/widget/message_bubble.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/view/base/paginated_list_view.dart';
+import 'package:rush_delivery_boy/view/screens/chat/widget/message_bubble.dart';
 
 class MessageListView extends StatelessWidget {
   final ChatController chatController;

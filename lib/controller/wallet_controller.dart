@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/data/api/api_checker.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/delivery_wise_earned_model.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/deposited_model.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/withdraw_model.dart';
-import 'package:sixvalley_delivery_boy/data/repository/wallet_repo.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/data/api/api_checker.dart';
+import 'package:rush_delivery_boy/data/model/response/delivery_wise_earned_model.dart';
+import 'package:rush_delivery_boy/data/model/response/deposited_model.dart';
+import 'package:rush_delivery_boy/data/model/response/withdraw_model.dart';
+import 'package:rush_delivery_boy/data/repository/wallet_repo.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
 
 class WalletController extends GetxController implements GetxService {
   final WalletRepo walletRepo;

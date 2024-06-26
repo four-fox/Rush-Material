@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/wallet_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_calender.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_date_picker.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/controller/wallet_controller.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/view/base/custom_calender.dart';
+import 'package:rush_delivery_boy/view/base/custom_date_picker.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
 
 
 

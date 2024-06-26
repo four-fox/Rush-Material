@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/screens/emergency_contact/widget/emergency_contact_list_view.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/screens/emergency_contact/widget/emergency_contact_list_view.dart';
 
 class EmergencyContactScreen extends StatelessWidget {
   const EmergencyContactScreen({Key? key}) : super(key: key);

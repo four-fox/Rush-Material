@@ -7,11 +7,11 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/response_model.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/userinfo_model.dart';
-import 'package:sixvalley_delivery_boy/data/repository/auth_repo.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/response_model.dart';
+import 'package:rush_delivery_boy/data/model/response/userinfo_model.dart';
+import 'package:rush_delivery_boy/data/repository/auth_repo.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
 
 import '../utill/app_constants.dart';
 import '../utill/styles.dart';

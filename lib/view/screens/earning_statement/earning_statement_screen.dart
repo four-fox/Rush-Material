@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/wallet_controller.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/sliver_deligate_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/earning_statement/widget/earning_filter_button.dart';
-import 'package:sixvalley_delivery_boy/view/screens/earning_statement/widget/earning_statement_list_view.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/controller/wallet_controller.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/sliver_deligate_widget.dart';
+import 'package:rush_delivery_boy/view/screens/earning_statement/widget/earning_filter_button.dart';
+import 'package:rush_delivery_boy/view/screens/earning_statement/widget/earning_statement_list_view.dart';
 
 class EarningStatementScreen extends StatelessWidget {
   const EarningStatementScreen({Key? key}) : super(key: key);

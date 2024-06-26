@@ -2,14 +2,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:sixvalley_delivery_boy/controller/order_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/order_model.dart';
-import 'package:sixvalley_delivery_boy/helper/price_converter.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_button.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order/order_place_screen.dart';
+import 'package:rush_delivery_boy/controller/order_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/order_model.dart';
+import 'package:rush_delivery_boy/helper/price_converter.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_button.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/view/screens/order/order_place_screen.dart';
 
 
 class VerifyDeliverySheet extends StatefulWidget {

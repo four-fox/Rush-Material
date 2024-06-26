@@ -1,4 +1,4 @@
-import 'package:sixvalley_delivery_boy/data/model/response/message_model.dart';
+import 'package:rush_delivery_boy/data/model/response/message_model.dart';
 
 class ChatModel {
   int? totalSize;

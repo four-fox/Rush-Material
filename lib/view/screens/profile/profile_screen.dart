@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/auth_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/userinfo_model.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/animated_custom_dialog.dart';
-import 'package:sixvalley_delivery_boy/view/base/confirmation_dialog.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/online_offline_button.dart';
-import 'package:sixvalley_delivery_boy/view/screens/auth/login_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/earning_statement/earning_statement_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/emergency_contact/emergency_contact_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/help_and_support/help_and_support_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/html/html_viewer_screen.dart';
-import 'package:sixvalley_delivery_boy/view/screens/profile/widget/profile_button.dart';
-import 'package:sixvalley_delivery_boy/view/screens/profile/widget/profile_delivery_info_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/profile/widget/profile_header_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/review/review_screen.dart';
+import 'package:rush_delivery_boy/controller/auth_controller.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/userinfo_model.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/animated_custom_dialog.dart';
+import 'package:rush_delivery_boy/view/base/confirmation_dialog.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/online_offline_button.dart';
+import 'package:rush_delivery_boy/view/screens/auth/login_screen.dart';
+import 'package:rush_delivery_boy/view/screens/earning_statement/earning_statement_screen.dart';
+import 'package:rush_delivery_boy/view/screens/emergency_contact/emergency_contact_screen.dart';
+import 'package:rush_delivery_boy/view/screens/help_and_support/help_and_support_screen.dart';
+import 'package:rush_delivery_boy/view/screens/html/html_viewer_screen.dart';
+import 'package:rush_delivery_boy/view/screens/profile/widget/profile_button.dart';
+import 'package:rush_delivery_boy/view/screens/profile/widget/profile_delivery_info_widget.dart';
+import 'package:rush_delivery_boy/view/screens/profile/widget/profile_header_widget.dart';
+import 'package:rush_delivery_boy/view/screens/review/review_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -131,6 +131,17 @@ class ProfileScreen extends StatelessWidget {
                               onTap: () => Get.to(const HtmlViewerScreen(
                                   isPrivacyPolicy: false))),
 
+                          ProfileButton(
+                              icon: Images.delete,
+                              title: "Delete Account",
+                              onTap: () => showDialog(context: context, builder: (BuildContext context){
+                                return ConfirmationDialog(icon: Images.deleteProduct,
+                                    description: "Are you sure you want to delete account?",
+                                    onYesPressed: () {
+                                      Get.find<ProfileController>().deleteAccount(userId: profileController.profileModel!.id,context: context);
+                                    }
+
+                                );})),
                           ProfileButton(
                               icon: Images.logOut,
                               title: 'log_out'.tr,

@@ -1,4 +1,4 @@
-import 'package:sixvalley_delivery_boy/data/model/response/language_model.dart';
+import 'package:rush_delivery_boy/data/model/response/language_model.dart';
 
 import 'images.dart';
 
@@ -7,10 +7,11 @@ class AppConstants {
   static const String companyName = 'Rush';
   static const String appName = 'Deliveryman';
   static const String polylineMapKey = 'MAP_KEY';
-  // static const String baseUri = 'https://rush.gologonow.app';
+  // static const String baseUri = 'https://test.rushmaterials.com';
   static const String baseUri = 'https://rushmaterials.com';
   static const String socketUrl = 'http://45.85.146.219:8011';
   static const String profileUri = '/api/v2/delivery-man/info';
+  static const String deleteAccountUri = '/api/v2/delivery-man/auth/delete-account/';
   static const String configUri = '/api/v1/config';
   static const String loginUri = '/api/v2/delivery-man/auth/login';
   static const String signupUri = '/api/v2/delivery-man/auth/signup';

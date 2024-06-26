@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/language_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/localization_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/theme_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/screens/language/choose_language_screen.dart';
+import 'package:rush_delivery_boy/controller/language_controller.dart';
+import 'package:rush_delivery_boy/controller/localization_controller.dart';
+import 'package:rush_delivery_boy/controller/theme_controller.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/screens/language/choose_language_screen.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({Key? key}) : super(key: key);

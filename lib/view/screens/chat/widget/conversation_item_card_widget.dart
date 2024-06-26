@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/chat_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/chat_model.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
-import 'package:sixvalley_delivery_boy/view/screens/chat/chat_screen.dart';
+import 'package:rush_delivery_boy/controller/chat_controller.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/data/model/response/chat_model.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/view/screens/chat/chat_screen.dart';
 import 'package:timeago/timeago.dart' as timeago;
-import 'package:sixvalley_delivery_boy/helper/date_converter.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_image.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_ink_well.dart';
+import 'package:rush_delivery_boy/helper/date_converter.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_image.dart';
+import 'package:rush_delivery_boy/view/base/custom_ink_well.dart';
 
 class ConversationItemCardWidget extends StatelessWidget {
   final Chat? chat;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:sixvalley_delivery_boy/controller/wallet_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/controller/wallet_controller.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class CustomCalender extends StatefulWidget {

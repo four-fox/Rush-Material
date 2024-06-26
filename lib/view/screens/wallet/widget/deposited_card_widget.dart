@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/deposited_model.dart';
-import 'package:sixvalley_delivery_boy/helper/date_converter.dart';
-import 'package:sixvalley_delivery_boy/helper/price_converter.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/images.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/screens/order/widget/custom_divider.dart';
+import 'package:rush_delivery_boy/data/model/response/deposited_model.dart';
+import 'package:rush_delivery_boy/helper/date_converter.dart';
+import 'package:rush_delivery_boy/helper/price_converter.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/images.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/screens/order/widget/custom_divider.dart';
 
 class DepositedCardWidget extends StatelessWidget {
   final Deposit deposit;

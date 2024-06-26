@@ -1,17 +1,17 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/localization_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/profile_controller.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
-import 'package:sixvalley_delivery_boy/utill/styles.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_button.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_home_app_bar.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_snackbar.dart';
-import 'package:sixvalley_delivery_boy/view/base/custom_text_field.dart';
-import 'package:sixvalley_delivery_boy/view/screens/forget_password/widget/code_picker_widget.dart';
-import 'package:sixvalley_delivery_boy/view/screens/forget_password/widget/otp_verification_screen.dart';
+import 'package:rush_delivery_boy/controller/localization_controller.dart';
+import 'package:rush_delivery_boy/controller/profile_controller.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/styles.dart';
+import 'package:rush_delivery_boy/view/base/custom_button.dart';
+import 'package:rush_delivery_boy/view/base/custom_home_app_bar.dart';
+import 'package:rush_delivery_boy/view/base/custom_snackbar.dart';
+import 'package:rush_delivery_boy/view/base/custom_text_field.dart';
+import 'package:rush_delivery_boy/view/screens/forget_password/widget/code_picker_widget.dart';
+import 'package:rush_delivery_boy/view/screens/forget_password/widget/otp_verification_screen.dart';
 
 
 class ForgetPasswordScreen extends StatefulWidget {

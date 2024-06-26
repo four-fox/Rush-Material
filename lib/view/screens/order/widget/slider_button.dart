@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:sixvalley_delivery_boy/utill/dimensions.dart';
+import 'package:rush_delivery_boy/utill/dimensions.dart';
 import 'package:vibration/vibration.dart';
 
 class SliderButton extends StatefulWidget {

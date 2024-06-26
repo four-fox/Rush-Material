@@ -7,9 +7,9 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixvalley_delivery_boy/data/api/api_client.dart';
-import 'package:sixvalley_delivery_boy/data/model/response/userinfo_model.dart';
-import 'package:sixvalley_delivery_boy/utill/app_constants.dart';
+import 'package:rush_delivery_boy/data/api/api_client.dart';
+import 'package:rush_delivery_boy/data/model/response/userinfo_model.dart';
+import 'package:rush_delivery_boy/utill/app_constants.dart';
 import 'package:http_parser/http_parser.dart';
 
 class AuthRepo {

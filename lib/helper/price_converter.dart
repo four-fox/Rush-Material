@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:sixvalley_delivery_boy/controller/splash_controller.dart';
+import 'package:rush_delivery_boy/controller/splash_controller.dart';
 
 class PriceConverter {
 
