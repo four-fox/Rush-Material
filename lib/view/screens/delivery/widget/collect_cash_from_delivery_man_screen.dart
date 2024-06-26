@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/collected_cash_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/top_delivery_man.dart';
-import 'package:sixvalley_vendor_app/provider/delivery_man_provider.dart';
-import 'package:sixvalley_vendor_app/view/base/no_data_screen.dart';
-import 'package:sixvalley_vendor_app/view/base/order_shimmer.dart';
-import 'package:sixvalley_vendor_app/view/base/paginated_list_view.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/widget/delivery_man_collected_cash_card.dart';
+import 'package:rush_vendor_app/data/model/response/collected_cash_model.dart';
+import 'package:rush_vendor_app/data/model/response/top_delivery_man.dart';
+import 'package:rush_vendor_app/provider/delivery_man_provider.dart';
+import 'package:rush_vendor_app/view/base/no_data_screen.dart';
+import 'package:rush_vendor_app/view/base/order_shimmer.dart';
+import 'package:rush_vendor_app/view/base/paginated_list_view.dart';
+import 'package:rush_vendor_app/view/screens/delivery/widget/delivery_man_collected_cash_card.dart';
 
 
 

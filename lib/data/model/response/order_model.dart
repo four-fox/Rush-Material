@@ -1,7 +1,7 @@
 
 import 'dart:convert';
 
-import 'package:sixvalley_vendor_app/data/model/response/top_delivery_man.dart';
+import 'package:rush_vendor_app/data/model/response/top_delivery_man.dart';
 
 
 class OrderModel {

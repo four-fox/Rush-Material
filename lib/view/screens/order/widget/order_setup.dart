@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/order_model.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/order_provider.dart';
-import 'package:sixvalley_vendor_app/provider/splash_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_drop_down_item.dart';
-import 'package:sixvalley_vendor_app/view/screens/order/widget/delivery_man_assign_widget.dart';
+import 'package:rush_vendor_app/data/model/response/order_model.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/order_provider.dart';
+import 'package:rush_vendor_app/provider/splash_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/base/custom_drop_down_item.dart';
+import 'package:rush_vendor_app/view/screens/order/widget/delivery_man_assign_widget.dart';
 
 
 

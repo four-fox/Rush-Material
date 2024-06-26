@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/product_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/screens/home/widget/stock_out_product_widget.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/product_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/screens/home/widget/stock_out_product_widget.dart';
 class StockOutProductScreen extends StatelessWidget {
   const StockOutProductScreen({Key? key}) : super(key: key);
 

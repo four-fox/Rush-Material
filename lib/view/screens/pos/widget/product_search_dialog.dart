@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/provider/product_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/view/screens/pos/widget/searched_product_item_widget.dart';
+import 'package:rush_vendor_app/provider/product_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/view/screens/pos/widget/searched_product_item_widget.dart';
 class ProductSearchDialog extends StatelessWidget {
   const ProductSearchDialog({Key? key}) : super(key: key);
 

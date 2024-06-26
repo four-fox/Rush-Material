@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/refund_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/screens/refund/widget/change_log_widget.dart';
-import 'package:sixvalley_vendor_app/view/screens/refund/widget/refund_details.dart';
-import 'package:sixvalley_vendor_app/data/model/response/refund_model.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/refund_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/screens/refund/widget/change_log_widget.dart';
+import 'package:rush_vendor_app/view/screens/refund/widget/refund_details.dart';
+import 'package:rush_vendor_app/data/model/response/refund_model.dart';
 
 class RefundDetailsScreen extends StatefulWidget {
   final RefundModel? refundModel;

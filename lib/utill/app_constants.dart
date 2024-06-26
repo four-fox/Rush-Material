@@ -1,13 +1,12 @@
-import 'package:sixvalley_vendor_app/data/model/response/language_model.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/data/model/response/language_model.dart';
+import 'package:rush_vendor_app/utill/images.dart';
 
 class AppConstants {
   static const String appName = 'Seller App';
   static const String appVersion = '14.0';
   static const String companyName = 'Rush';
-  // static const String baseUrl = 'https://rush.gologonow.app';
-  // static const String baseUrl = 'http://18.217.50.199';
   static const String baseUrl = 'https://rushmaterials.com';
+  // static const String baseUrl = 'https://test.rushmaterials.com';
   static const String socketUrl = 'http://45.85.146.219:8011';
   static const String loginUri = '/api/v3/seller/auth/login';
   static const String configUri = '/api/v1/config';

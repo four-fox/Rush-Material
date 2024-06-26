@@ -3,22 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/body/customer_body.dart';
-import 'package:sixvalley_vendor_app/data/model/body/place_order_body.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/data/model/response/cart_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/customer_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/product_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/temporary_cart_for_customer.dart';
-import 'package:sixvalley_vendor_app/data/repository/cart_repo.dart';
-import 'package:sixvalley_vendor_app/helper/api_checker.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/main.dart';
-import 'package:sixvalley_vendor_app/provider/order_provider.dart';
-import 'package:sixvalley_vendor_app/provider/product_provider.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
-import 'package:sixvalley_vendor_app/view/screens/order/invoice_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/pos/widget/product_variation_selection_dialog.dart';
+import 'package:rush_vendor_app/data/model/body/customer_body.dart';
+import 'package:rush_vendor_app/data/model/body/place_order_body.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/data/model/response/cart_model.dart';
+import 'package:rush_vendor_app/data/model/response/customer_model.dart';
+import 'package:rush_vendor_app/data/model/response/product_model.dart';
+import 'package:rush_vendor_app/data/model/response/temporary_cart_for_customer.dart';
+import 'package:rush_vendor_app/data/repository/cart_repo.dart';
+import 'package:rush_vendor_app/helper/api_checker.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/main.dart';
+import 'package:rush_vendor_app/provider/order_provider.dart';
+import 'package:rush_vendor_app/provider/product_provider.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/view/screens/order/invoice_screen.dart';
+import 'package:rush_vendor_app/view/screens/pos/widget/product_variation_selection_dialog.dart';
 
 
 class CartProvider extends ChangeNotifier{

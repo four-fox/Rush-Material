@@ -1,21 +1,21 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/helper/email_checker.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/auth_provider.dart';
-import 'package:sixvalley_vendor_app/provider/splash_provider.dart';
-import 'package:sixvalley_vendor_app/utill/color_resources.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_button.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
-import 'package:sixvalley_vendor_app/view/base/textfeild/custom_text_feild.dart';
-import 'package:sixvalley_vendor_app/view/screens/auth/registration_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/dashboard/dashboard_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/forgetPassword/forget_password_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/more/html_view_screen.dart';
+import 'package:rush_vendor_app/helper/email_checker.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/auth_provider.dart';
+import 'package:rush_vendor_app/provider/splash_provider.dart';
+import 'package:rush_vendor_app/utill/color_resources.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/custom_button.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/view/base/textfeild/custom_text_feild.dart';
+import 'package:rush_vendor_app/view/screens/auth/registration_screen.dart';
+import 'package:rush_vendor_app/view/screens/dashboard/dashboard_screen.dart';
+import 'package:rush_vendor_app/view/screens/forgetPassword/forget_password_screen.dart';
+import 'package:rush_vendor_app/view/screens/more/html_view_screen.dart';
 
 class SignInWidget extends StatefulWidget {
   const SignInWidget({Key? key}) : super(key: key);

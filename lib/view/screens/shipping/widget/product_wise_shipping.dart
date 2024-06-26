@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/shipping_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/screens/shipping/widget/drop_down_for_shipping_type.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/shipping_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/screens/shipping/widget/drop_down_for_shipping_type.dart';
 
 class ProductWiseShipping extends StatefulWidget {
   const ProductWiseShipping({Key? key}) : super(key: key);

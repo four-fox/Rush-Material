@@ -1,5 +1,5 @@
 
-import 'package:sixvalley_vendor_app/data/model/response/product_model.dart';
+import 'package:rush_vendor_app/data/model/response/product_model.dart';
 
 class CartModel {
   double? _price;

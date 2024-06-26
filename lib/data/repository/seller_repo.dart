@@ -6,14 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/datasource/remote/dio/dio_client.dart';
-import 'package:sixvalley_vendor_app/data/datasource/remote/exception/api_error_handler.dart';
-import 'package:sixvalley_vendor_app/data/model/response/add_product_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/data/model/response/image_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/product_model.dart';
-import 'package:sixvalley_vendor_app/provider/auth_provider.dart';
-import 'package:sixvalley_vendor_app/utill/app_constants.dart';
+import 'package:rush_vendor_app/data/datasource/remote/dio/dio_client.dart';
+import 'package:rush_vendor_app/data/datasource/remote/exception/api_error_handler.dart';
+import 'package:rush_vendor_app/data/model/response/add_product_model.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/data/model/response/image_model.dart';
+import 'package:rush_vendor_app/data/model/response/product_model.dart';
+import 'package:rush_vendor_app/provider/auth_provider.dart';
+import 'package:rush_vendor_app/utill/app_constants.dart';
 
 class SellerRepo {
   final DioClient? dioClient;

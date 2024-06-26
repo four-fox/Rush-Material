@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/delivery_man_withdraw_model.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/delivery_man_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_button.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_loader.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/withdraw/withdraw_approve_deny_widget.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/withdraw/withdraw_card.dart';
+import 'package:rush_vendor_app/data/model/response/delivery_man_withdraw_model.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/delivery_man_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/base/custom_button.dart';
+import 'package:rush_vendor_app/view/base/custom_loader.dart';
+import 'package:rush_vendor_app/view/screens/delivery/withdraw/withdraw_approve_deny_widget.dart';
+import 'package:rush_vendor_app/view/screens/delivery/withdraw/withdraw_card.dart';
 
 class WithdrawDetailsScreen extends StatefulWidget {
   final Withdraws? withdraw;

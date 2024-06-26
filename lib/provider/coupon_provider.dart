@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/data/model/response/coupon_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/customer_model.dart';
-import 'package:sixvalley_vendor_app/data/repository/coupon_repo.dart';
-import 'package:sixvalley_vendor_app/helper/api_checker.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/main.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/data/model/response/coupon_model.dart';
+import 'package:rush_vendor_app/data/model/response/customer_model.dart';
+import 'package:rush_vendor_app/data/repository/coupon_repo.dart';
+import 'package:rush_vendor_app/helper/api_checker.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/main.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
 
 class CouponProvider with ChangeNotifier {
   final CouponRepo? couponRepo;

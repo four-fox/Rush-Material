@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/provider/theme_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/provider/theme_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
 
 const titilliumRegular = TextStyle(
   fontFamily: 'Ubuntu',

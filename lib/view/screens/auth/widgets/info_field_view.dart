@@ -4,17 +4,17 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/auth_provider.dart';
-import 'package:sixvalley_vendor_app/provider/splash_provider.dart';
-import 'package:sixvalley_vendor_app/utill/color_resources.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/textfeild/custom_pass_textfeild.dart';
-import 'package:sixvalley_vendor_app/view/base/textfeild/custom_text_feild.dart';
-import 'package:sixvalley_vendor_app/view/screens/forgetPassword/widget/code_picker_widget.dart';
-import 'package:sixvalley_vendor_app/view/screens/more/html_view_screen.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/auth_provider.dart';
+import 'package:rush_vendor_app/provider/splash_provider.dart';
+import 'package:rush_vendor_app/utill/color_resources.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/textfeild/custom_pass_textfeild.dart';
+import 'package:rush_vendor_app/view/base/textfeild/custom_text_feild.dart';
+import 'package:rush_vendor_app/view/screens/forgetPassword/widget/code_picker_widget.dart';
+import 'package:rush_vendor_app/view/screens/more/html_view_screen.dart';
 
 class InfoFieldVIew extends StatefulWidget {
   final bool isShopInfo;

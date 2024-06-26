@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/main.dart';
-import 'package:sixvalley_vendor_app/provider/auth_provider.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
-import 'package:sixvalley_vendor_app/view/screens/auth/auth_screen.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/main.dart';
+import 'package:rush_vendor_app/provider/auth_provider.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/view/screens/auth/auth_screen.dart';
 
 class ApiChecker {
   static void checkApi(ApiResponse apiResponse) {

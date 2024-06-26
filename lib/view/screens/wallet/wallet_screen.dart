@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/helper/price_converter.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/profile_provider.dart';
-import 'package:sixvalley_vendor_app/provider/transaction_provider.dart';
-import 'package:sixvalley_vendor_app/utill/color_resources.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/base/no_data_screen.dart';
-import 'package:sixvalley_vendor_app/view/base/title_row.dart';
-import 'package:sixvalley_vendor_app/view/screens/transaction/transaction_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/wallet/widget/wallet_card.dart';
-import 'package:sixvalley_vendor_app/view/screens/wallet/widget/wallet_transaction_list_view.dart';
-import 'package:sixvalley_vendor_app/view/screens/wallet/widget/withdraw_balance_widget.dart';
+import 'package:rush_vendor_app/helper/price_converter.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/profile_provider.dart';
+import 'package:rush_vendor_app/provider/transaction_provider.dart';
+import 'package:rush_vendor_app/utill/color_resources.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/base/no_data_screen.dart';
+import 'package:rush_vendor_app/view/base/title_row.dart';
+import 'package:rush_vendor_app/view/screens/transaction/transaction_screen.dart';
+import 'package:rush_vendor_app/view/screens/wallet/widget/wallet_card.dart';
+import 'package:rush_vendor_app/view/screens/wallet/widget/wallet_transaction_list_view.dart';
+import 'package:rush_vendor_app/view/screens/wallet/widget/withdraw_balance_widget.dart';
 
 class WalletScreen extends StatefulWidget {
   const WalletScreen({Key? key}) : super(key: key);

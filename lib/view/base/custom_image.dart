@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/utill/images.dart';
 
 class CustomImage extends StatelessWidget {
   final String image;

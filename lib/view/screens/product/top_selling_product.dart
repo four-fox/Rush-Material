@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/top_selling_product_model.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/product_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/view/base/no_data_screen.dart';
-import 'package:sixvalley_vendor_app/view/base/paginated_list_view.dart';
-import 'package:sixvalley_vendor_app/view/base/title_row.dart';
-import 'package:sixvalley_vendor_app/view/screens/product/product_list_view_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/product/widget/top_most_product_card.dart';
+import 'package:rush_vendor_app/data/model/response/top_selling_product_model.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/product_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/view/base/no_data_screen.dart';
+import 'package:rush_vendor_app/view/base/paginated_list_view.dart';
+import 'package:rush_vendor_app/view/base/title_row.dart';
+import 'package:rush_vendor_app/view/screens/product/product_list_view_screen.dart';
+import 'package:rush_vendor_app/view/screens/product/widget/top_most_product_card.dart';
 
 class TopSellingProductScreen extends StatelessWidget {
   final bool isMain;

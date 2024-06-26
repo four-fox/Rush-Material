@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>6Valley Seller</string>
+	<string>Rush Seller</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -30,6 +30,12 @@
 	<string>This app need camera access for taking photo for user profile picture.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app needs access to location to manage delivery address when add a new address.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>This app needs access to location to manage delivery address when add a new address.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Our app does not request this permission or utilize this functionality but it is included in our info.plist since our app utilizes the flutter-permissions library, which references this permission in its code.</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Our app does not request this permission or utilize this functionality but it is included in our info.plist since our app utilizes the flutter-permissions library, which references this permission in its code.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app need photo gallery access for taking photo for user profile picture.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>

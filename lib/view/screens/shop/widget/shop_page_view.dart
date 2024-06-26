@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/product_model.dart';
-import 'package:sixvalley_vendor_app/provider/product_provider.dart';
-import 'package:sixvalley_vendor_app/provider/shop_info_provider.dart';
-import 'package:sixvalley_vendor_app/view/screens/review/product_review_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/shop/widget/shop_product_list.dart';
+import 'package:rush_vendor_app/data/model/response/product_model.dart';
+import 'package:rush_vendor_app/provider/product_provider.dart';
+import 'package:rush_vendor_app/provider/shop_info_provider.dart';
+import 'package:rush_vendor_app/view/screens/review/product_review_screen.dart';
+import 'package:rush_vendor_app/view/screens/shop/widget/shop_product_list.dart';
 
 class ShopPageView extends StatelessWidget {
   const ShopPageView({Key? key}) : super(key: key);

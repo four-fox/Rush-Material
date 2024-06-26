@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/emergency_contact_model.dart';
-import 'package:sixvalley_vendor_app/provider/emergency_contact_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_loader.dart';
-import 'package:sixvalley_vendor_app/view/base/no_data_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/emergency_contact/widget/emergency_contact_card.dart';
+import 'package:rush_vendor_app/data/model/response/emergency_contact_model.dart';
+import 'package:rush_vendor_app/provider/emergency_contact_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/view/base/custom_loader.dart';
+import 'package:rush_vendor_app/view/base/no_data_screen.dart';
+import 'package:rush_vendor_app/view/screens/delivery/emergency_contact/widget/emergency_contact_card.dart';
 
 
 

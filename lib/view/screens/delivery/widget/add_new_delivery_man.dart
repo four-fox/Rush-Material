@@ -2,18 +2,18 @@
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/body/delivery_man_body.dart';
-import 'package:sixvalley_vendor_app/data/model/response/top_delivery_man.dart';
-import 'package:sixvalley_vendor_app/helper/email_checker.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/delivery_man_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_button.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/delivery_man_setup.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/widget/delivery_man_info.dart';
+import 'package:rush_vendor_app/data/model/body/delivery_man_body.dart';
+import 'package:rush_vendor_app/data/model/response/top_delivery_man.dart';
+import 'package:rush_vendor_app/helper/email_checker.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/delivery_man_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/base/custom_button.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/view/screens/delivery/delivery_man_setup.dart';
+import 'package:rush_vendor_app/view/screens/delivery/widget/delivery_man_info.dart';
 
 class AddNewDeliveryManScreen extends StatefulWidget {
   final DeliveryMan? deliveryMan;

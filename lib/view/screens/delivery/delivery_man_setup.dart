@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/emergency_contact/emergency_contact_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/widget/add_new_delivery_man.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/widget/delivery_man_list_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/withdraw/withdraw_screen.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/screens/delivery/emergency_contact/emergency_contact_screen.dart';
+import 'package:rush_vendor_app/view/screens/delivery/widget/add_new_delivery_man.dart';
+import 'package:rush_vendor_app/view/screens/delivery/widget/delivery_man_list_screen.dart';
+import 'package:rush_vendor_app/view/screens/delivery/withdraw/withdraw_screen.dart';
 
 class DeliveryManSetupScreen extends StatelessWidget {
   const DeliveryManSetupScreen({Key? key}) : super(key: key);

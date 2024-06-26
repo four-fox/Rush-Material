@@ -1,16 +1,16 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:sixvalley_vendor_app/data/model/body/seller_body.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/data/model/response/response_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/seller_info.dart';
-import 'package:sixvalley_vendor_app/data/repository/bank_info_repo.dart';
-import 'package:sixvalley_vendor_app/helper/api_checker.dart';
+import 'package:rush_vendor_app/data/model/body/seller_body.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/data/model/response/response_model.dart';
+import 'package:rush_vendor_app/data/model/response/seller_info.dart';
+import 'package:rush_vendor_app/data/repository/bank_info_repo.dart';
+import 'package:rush_vendor_app/helper/api_checker.dart';
 import 'package:http/http.dart' as http;
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/main.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/main.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
 
 class BankInfoProvider extends ChangeNotifier {
   final BankInfoRepo? bankInfoRepo;

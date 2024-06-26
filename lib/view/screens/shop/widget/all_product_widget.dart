@@ -1,21 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/product_model.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/localization_provider.dart';
-import 'package:sixvalley_vendor_app/provider/product_provider.dart';
-import 'package:sixvalley_vendor_app/provider/profile_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
-import 'package:sixvalley_vendor_app/view/base/no_data_screen.dart';
-import 'package:sixvalley_vendor_app/view/base/paginated_list_view.dart';
-import 'package:sixvalley_vendor_app/view/screens/addProduct/add_product_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/order/order_screen.dart';
-import 'package:sixvalley_vendor_app/view/screens/shop/widget/animated_floating_button.dart';
-import 'package:sixvalley_vendor_app/view/screens/shop/widget/shop_product_card.dart';
-import 'package:sixvalley_vendor_app/view/screens/stockOut/stock_out_product_screen.dart';
+import 'package:rush_vendor_app/data/model/response/product_model.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/localization_provider.dart';
+import 'package:rush_vendor_app/provider/product_provider.dart';
+import 'package:rush_vendor_app/provider/profile_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/view/base/no_data_screen.dart';
+import 'package:rush_vendor_app/view/base/paginated_list_view.dart';
+import 'package:rush_vendor_app/view/screens/addProduct/add_product_screen.dart';
+import 'package:rush_vendor_app/view/screens/order/order_screen.dart';
+import 'package:rush_vendor_app/view/screens/shop/widget/animated_floating_button.dart';
+import 'package:rush_vendor_app/view/screens/shop/widget/shop_product_card.dart';
+import 'package:rush_vendor_app/view/screens/stockOut/stock_out_product_screen.dart';
 
 class ProductView extends StatefulWidget {
   final int? sellerId;

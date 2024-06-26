@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/shipping_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/shipping_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
 
 class DropDownForShippingTypeWidget extends StatelessWidget {
   const DropDownForShippingTypeWidget({Key? key}) : super(key: key);

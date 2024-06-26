@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/provider/emergency_contact_provider.dart';
-import 'package:sixvalley_vendor_app/utill/dimensions.dart';
-import 'package:sixvalley_vendor_app/utill/images.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_app_bar.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_delegate.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_search_field.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/emergency_contact/widget/add_emergency_contact.dart';
-import 'package:sixvalley_vendor_app/view/screens/delivery/emergency_contact/widget/emergency_contact_list.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/provider/emergency_contact_provider.dart';
+import 'package:rush_vendor_app/utill/dimensions.dart';
+import 'package:rush_vendor_app/utill/images.dart';
+import 'package:rush_vendor_app/view/base/custom_app_bar.dart';
+import 'package:rush_vendor_app/view/base/custom_delegate.dart';
+import 'package:rush_vendor_app/view/base/custom_search_field.dart';
+import 'package:rush_vendor_app/view/screens/delivery/emergency_contact/widget/add_emergency_contact.dart';
+import 'package:rush_vendor_app/view/screens/delivery/emergency_contact/widget/emergency_contact_list.dart';
 
 class EmergencyContactScreen extends StatefulWidget {
   const EmergencyContactScreen({Key? key}) : super(key: key);

@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixvalley_vendor_app/data/model/body/message_body.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/data/model/response/chat_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/message_model.dart';
-import 'package:sixvalley_vendor_app/data/repository/chat_repo.dart';
-import 'package:sixvalley_vendor_app/helper/api_checker.dart';
+import 'package:rush_vendor_app/data/model/body/message_body.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/data/model/response/chat_model.dart';
+import 'package:rush_vendor_app/data/model/response/message_model.dart';
+import 'package:rush_vendor_app/data/repository/chat_repo.dart';
+import 'package:rush_vendor_app/helper/api_checker.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import '../utill/app_constants.dart';

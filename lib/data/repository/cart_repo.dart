@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixvalley_vendor_app/data/datasource/remote/dio/dio_client.dart';
-import 'package:sixvalley_vendor_app/data/datasource/remote/exception/api_error_handler.dart';
-import 'package:sixvalley_vendor_app/data/model/body/customer_body.dart';
-import 'package:sixvalley_vendor_app/data/model/body/place_order_body.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/utill/app_constants.dart';
+import 'package:rush_vendor_app/data/datasource/remote/dio/dio_client.dart';
+import 'package:rush_vendor_app/data/datasource/remote/exception/api_error_handler.dart';
+import 'package:rush_vendor_app/data/model/body/customer_body.dart';
+import 'package:rush_vendor_app/data/model/body/place_order_body.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/utill/app_constants.dart';
 
 
 class CartRepo{

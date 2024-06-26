@@ -6,8 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:sixvalley_vendor_app/utill/app_constants.dart';
-import 'package:sixvalley_vendor_app/view/screens/order/order_details_screen.dart';
+import 'package:rush_vendor_app/utill/app_constants.dart';
+import 'package:rush_vendor_app/view/screens/order/order_details_screen.dart';
 
 import '../main.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sixvalley_vendor_app/data/model/response/product_model.dart';
-import 'package:sixvalley_vendor_app/view/screens/shop/widget/shop_product_card.dart';
+import 'package:rush_vendor_app/data/model/response/product_model.dart';
+import 'package:rush_vendor_app/view/screens/shop/widget/shop_product_card.dart';
 
 class ShopProductList extends StatelessWidget {
   final List<Product>? productList;

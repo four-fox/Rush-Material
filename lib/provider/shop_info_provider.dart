@@ -6,16 +6,16 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
 import 'package:provider/provider.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/data/model/response/response_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/shop_info_model.dart';
-import 'package:sixvalley_vendor_app/data/repository/shop_info_repo.dart';
-import 'package:sixvalley_vendor_app/helper/api_checker.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/data/model/response/response_model.dart';
+import 'package:rush_vendor_app/data/model/response/shop_info_model.dart';
+import 'package:rush_vendor_app/data/repository/shop_info_repo.dart';
+import 'package:rush_vendor_app/helper/api_checker.dart';
 import 'package:http/http.dart' as http;
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/main.dart';
-import 'package:sixvalley_vendor_app/provider/auth_provider.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/main.dart';
+import 'package:rush_vendor_app/provider/auth_provider.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
 
 class ShopProvider extends ChangeNotifier {
   final ShopRepo? shopRepo;

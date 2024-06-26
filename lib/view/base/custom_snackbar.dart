@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:sixvalley_vendor_app/utill/styles.dart';
+import 'package:rush_vendor_app/utill/styles.dart';
 
 void showCustomSnackBar(String? message, BuildContext? context, {bool isError = true, bool isToaster = false}) {
   if(isToaster){

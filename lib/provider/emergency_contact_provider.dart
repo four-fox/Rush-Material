@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/data/model/response/emergency_contact_model.dart';
-import 'package:sixvalley_vendor_app/data/repository/emergency_contact_repo.dart';
-import 'package:sixvalley_vendor_app/helper/api_checker.dart';
-import 'package:sixvalley_vendor_app/localization/language_constrants.dart';
-import 'package:sixvalley_vendor_app/main.dart';
-import 'package:sixvalley_vendor_app/view/base/custom_snackbar.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/data/model/response/emergency_contact_model.dart';
+import 'package:rush_vendor_app/data/repository/emergency_contact_repo.dart';
+import 'package:rush_vendor_app/helper/api_checker.dart';
+import 'package:rush_vendor_app/localization/language_constrants.dart';
+import 'package:rush_vendor_app/main.dart';
+import 'package:rush_vendor_app/view/base/custom_snackbar.dart';
 
 class EmergencyContactProvider extends ChangeNotifier {
   final EmergencyContactRepo? emergencyContactRepo;

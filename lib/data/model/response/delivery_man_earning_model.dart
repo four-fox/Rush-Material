@@ -1,4 +1,4 @@
-import 'package:sixvalley_vendor_app/data/model/response/delivery_man_detail_model.dart';
+import 'package:rush_vendor_app/data/model/response/delivery_man_detail_model.dart';
 
 class DeliveryManEarning {
   int? totalSize;

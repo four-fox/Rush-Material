@@ -4,11 +4,11 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixvalley_vendor_app/data/datasource/remote/dio/dio_client.dart';
-import 'package:sixvalley_vendor_app/data/datasource/remote/exception/api_error_handler.dart';
-import 'package:sixvalley_vendor_app/data/model/body/register_model.dart';
-import 'package:sixvalley_vendor_app/data/model/response/base/api_response.dart';
-import 'package:sixvalley_vendor_app/utill/app_constants.dart';
+import 'package:rush_vendor_app/data/datasource/remote/dio/dio_client.dart';
+import 'package:rush_vendor_app/data/datasource/remote/exception/api_error_handler.dart';
+import 'package:rush_vendor_app/data/model/body/register_model.dart';
+import 'package:rush_vendor_app/data/model/response/base/api_response.dart';
+import 'package:rush_vendor_app/utill/app_constants.dart';
 import 'package:path/path.dart';
 import 'package:http/http.dart' as http;
 
