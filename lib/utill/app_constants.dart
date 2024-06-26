@@ -3,10 +3,9 @@ import 'package:flutter_sixvalley_ecommerce/data/model/response/language_model.d
 class AppConstants {
   static const String appName = 'Rush';
   static const String appVersion = '14.0';
-  // static const String baseUrl = 'https://6valley.6amtech.com';
-  // static const String baseUrl = 'https://rush.gologonow.app';
   // static const String baseUrl = 'http://18.217.50.199';
   static const String baseUrl = 'https://rushmaterials.com';
+  // static const String baseUrl = 'https://test.rushmaterials.com';
   static const String socketUrl = 'http://45.85.146.219:8011';
   static const String userId = 'userId';
   static const String name = 'name';

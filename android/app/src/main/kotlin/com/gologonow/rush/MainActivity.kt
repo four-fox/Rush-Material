@@ -1,4 +1,4 @@
-package com.gologonow.rushUser
+package com.gologonow.rushUserApp
 
 import io.flutter.embedding.android.FlutterActivity
 

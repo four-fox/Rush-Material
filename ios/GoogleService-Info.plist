@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.gologonow.rushUser</string>
+	<string>com.gologonow.rushUserApp</string>
 	<key>PROJECT_ID</key>
 	<string>rush-c40dd</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:680473964147:ios:8c096fdf17b58448cec406</string>
+	<string>1:680473964147:ios:c13a5b4e47c54ed7cec406</string>
 </dict>
 </plist>
