@@ -62,17 +62,24 @@ Future<void> main() async {
   await di.init();
   final NotificationAppLaunchDetails? notificationAppLaunchDetails =
       await flutterLocalNotificationsPlugin.getNotificationAppLaunchDetails();
-  int? orderID;
-   if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
-    orderID = (notificationAppLaunchDetails!.payload != null && notificationAppLaunchDetails.payload!.isNotEmpty)
-        ? int.parse(notificationAppLaunchDetails.payload!) : null;
-  }
-  final RemoteMessage? remoteMessage = await FirebaseMessaging.instance.getInitialMessage();
-  if (remoteMessage != null) {
-    orderID = remoteMessage.notification?.titleLocKey != null ? int.parse(remoteMessage.notification!.titleLocKey!) : null;
-  }
-    print('========-notification-----$orderID----===========');
 
+  int? orderID;
+
+  if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
+    orderID = (notificationAppLaunchDetails!.payload != null &&
+            notificationAppLaunchDetails.payload!.isNotEmpty)
+        ? int.parse(notificationAppLaunchDetails.payload!)
+        : null;
+  }
+
+  final RemoteMessage? remoteMessage =
+      await FirebaseMessaging.instance.getInitialMessage();
+  if (remoteMessage != null) {
+    orderID = remoteMessage.notification?.titleLocKey != null
+        ? int.parse(remoteMessage.notification!.titleLocKey!)
+        : null;
+  }
+  print('========-notification-----$orderID----===========');
 
   await MyNotification.initialize(flutterLocalNotificationsPlugin);
   FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
@@ -133,28 +140,28 @@ class MyApp extends StatelessWidget {
     }
     print("fromMain");
     return MaterialApp(
-      title: AppConstants.appName,
-      navigatorKey: navigatorKey,
-      debugShowCheckedModeBanner: false,
-      theme: Provider.of<ThemeProvider>(context).darkTheme ? dark : light,
-      locale: Provider.of<LocalizationProvider>(context).locale,
-      localizationsDelegates: [
-        AppLocalization.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        FallbackLocalizationDelegate()
-      ],
-      supportedLocales: locals,
-      home:
-      // orderId == null
-      //     ?
-       SplashScreen(orderId:orderId)
-          // : OrderDetailsScreen(
-          //     orderId: orderId,
-          //     orderType: 'default_type',
-          //     isNotification: true),
-    );
+        title: AppConstants.appName,
+        navigatorKey: navigatorKey,
+        debugShowCheckedModeBanner: false,
+        theme: Provider.of<ThemeProvider>(context).darkTheme ? dark : light,
+        locale: Provider.of<LocalizationProvider>(context).locale,
+        localizationsDelegates: [
+          AppLocalization.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          FallbackLocalizationDelegate()
+        ],
+        supportedLocales: locals,
+        home:
+            // orderId == null
+            //     ?
+            SplashScreen(orderId: orderId)
+        // : OrderDetailsScreen(
+        //     orderId: orderId,
+        //     orderType: 'default_type',
+        //     isNotification: true),
+        );
   }
 }
 

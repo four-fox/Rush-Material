@@ -54,60 +54,59 @@ class ProductDetailsModel {
   List<Reviews>? _reviews;
   Seller? _seller;
 
-
-  ProductDetailsModel(
-      {int? id,
-        String? addedBy,
-        int? userId,
-        String? name,
-        String? slug,
-        String? productType,
-        List<CategoryIds>? categoryIds,
-        int? brandId,
-        String? unit,
-        int? minQty,
-        int? refundable,
-        String? digitalProductType,
-        String? digitalFileReady,
-        List<String>? images,
-        String? thumbnail,
-        int? featured,
-        String? videoProvider,
-        String? videoUrl,
-        List<Colors>? colors,
-        int? variantProduct,
-        List<int>? attributes,
-        List<ChoiceOptions>? choiceOptions,
-        List<Variation>? variation,
-        int? published,
-        double? unitPrice,
-        double? purchasePrice,
-        double? tax,
-        String? taxModel,
-        String? taxType,
-        double? discount,
-        String? discountType,
-        int? currentStock,
-        int? minimumOrderQty,
-        String? details,
-        int? freeShipping,
-        String? createdAt,
-        String? updatedAt,
-        int? status,
-        int? featuredStatus,
-        String? metaTitle,
-        String? metaDescription,
-        String? metaImage,
-        int? requestStatus,
-        String? deniedNote,
-        double? shippingCost,
-        int? multiplyQty,
-        String? code,
-        int? reviewsCount,
-        String? averageReview,
-        List<Reviews>? reviews,
-        Seller? seller,
-      }) {
+  ProductDetailsModel({
+    int? id,
+    String? addedBy,
+    int? userId,
+    String? name,
+    String? slug,
+    String? productType,
+    List<CategoryIds>? categoryIds,
+    int? brandId,
+    String? unit,
+    int? minQty,
+    int? refundable,
+    String? digitalProductType,
+    String? digitalFileReady,
+    List<String>? images,
+    String? thumbnail,
+    int? featured,
+    String? videoProvider,
+    String? videoUrl,
+    List<Colors>? colors,
+    int? variantProduct,
+    List<int>? attributes,
+    List<ChoiceOptions>? choiceOptions,
+    List<Variation>? variation,
+    int? published,
+    double? unitPrice,
+    double? purchasePrice,
+    double? tax,
+    String? taxModel,
+    String? taxType,
+    double? discount,
+    String? discountType,
+    int? currentStock,
+    int? minimumOrderQty,
+    String? details,
+    int? freeShipping,
+    String? createdAt,
+    String? updatedAt,
+    int? status,
+    int? featuredStatus,
+    String? metaTitle,
+    String? metaDescription,
+    String? metaImage,
+    int? requestStatus,
+    String? deniedNote,
+    double? shippingCost,
+    int? multiplyQty,
+    String? code,
+    int? reviewsCount,
+    String? averageReview,
+    List<Reviews>? reviews,
+    Seller? seller,
+  }) {
     if (id != null) {
       _id = id;
     }
@@ -263,7 +262,6 @@ class ProductDetailsModel {
     if (seller != null) {
       _seller = seller;
     }
-
   }
 
   int? get id => _id;
@@ -371,9 +369,9 @@ class ProductDetailsModel {
     _discount = json['discount'].toDouble();
     _discountType = json['discount_type'];
     _currentStock = json['current_stock'];
-    if(json['minimum_order_qty'] != null){
+    if (json['minimum_order_qty'] != null) {
       _minimumOrderQty = int.parse(json['minimum_order_qty'].toString());
-    }else{
+    } else {
       _minimumOrderQty = 1;
     }
 
@@ -388,7 +386,8 @@ class ProductDetailsModel {
     _metaImage = json['meta_image'];
     _requestStatus = int.parse(json['request_status'].toString());
     _deniedNote = json['denied_note'];
-    _shippingCost = json['shipping_cost'].toDouble();
+    _shippingCost =
+        json['shipping_cost'] != null ? json['shipping_cost'].toDouble() : 0;
     _multiplyQty = json['multiply_qty'];
     _code = json['code'];
     _reviewsCount = int.parse(json['reviews_count'].toString());
@@ -430,8 +429,7 @@ class ProductDetailsModel {
     data['variant_product'] = _variantProduct;
     data['attributes'] = _attributes;
     if (_choiceOptions != null) {
-      data['choice_options'] =
-          _choiceOptions!.map((v) => v.toJson()).toList();
+      data['choice_options'] = _choiceOptions!.map((v) => v.toJson()).toList();
     }
     if (_variation != null) {
       data['variation'] = _variation!.map((v) => v.toJson()).toList();
@@ -489,7 +487,6 @@ class CategoryIds {
   String? get id => _id;
   int? get position => _position;
 
-
   CategoryIds.fromJson(Map<String, dynamic> json) {
     _id = json['id'];
     _position = json['position'];
@@ -519,7 +516,6 @@ class Colors {
   String? get name => _name;
   String? get code => _code;
 
-
   Colors.fromJson(Map<String, dynamic> json) {
     _name = json['name'];
     _code = json['code'];
@@ -532,8 +528,6 @@ class Colors {
     return data;
   }
 }
-
-
 
 class Reviews {
   int? _id;
@@ -549,15 +543,15 @@ class Reviews {
 
   Reviews(
       {int? id,
-        int? productId,
-        int? customerId,
-        String? comment,
-        String? attachment,
-        int? rating,
-        int? status,
-        String? createdAt,
-        String? updatedAt,
-        Customer? customer}) {
+      int? productId,
+      int? customerId,
+      String? comment,
+      String? attachment,
+      int? rating,
+      int? status,
+      String? createdAt,
+      String? updatedAt,
+      Customer? customer}) {
     if (id != null) {
       _id = id;
     }
@@ -601,7 +595,6 @@ class Reviews {
   String? get updatedAt => _updatedAt;
   Customer? get customer => _customer;
 
-
   Reviews.fromJson(Map<String, dynamic> json) {
     _id = json['id'];
     _productId = json['product_id'];
@@ -612,9 +605,8 @@ class Reviews {
     _status = json['status'];
     _createdAt = json['created_at'];
     _updatedAt = json['updated_at'];
-    _customer = json['customer'] != null
-        ? Customer.fromJson(json['customer'])
-        : null;
+    _customer =
+        json['customer'] != null ? Customer.fromJson(json['customer']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -643,14 +635,14 @@ class Customer {
   String? _image;
   String? _email;
 
-  Customer(
-      {int? id,
-        String? fName,
-        String? lName,
-        String? phone,
-        String? image,
-        String? email,
-      }) {
+  Customer({
+    int? id,
+    String? fName,
+    String? lName,
+    String? phone,
+    String? image,
+    String? email,
+  }) {
     if (id != null) {
       _id = id;
     }
@@ -669,7 +661,6 @@ class Customer {
     if (email != null) {
       _email = email;
     }
-
   }
 
   int? get id => _id;
@@ -679,7 +670,6 @@ class Customer {
   String? get image => _image;
   String? get email => _email;
 
-
   Customer.fromJson(Map<String, dynamic> json) {
     _id = json['id'];
     _fName = json['f_name'];
@@ -687,7 +677,6 @@ class Customer {
     _phone = json['phone'];
     _image = json['image'];
     _email = json['email'];
-
   }
 
   Map<String, dynamic> toJson() {
