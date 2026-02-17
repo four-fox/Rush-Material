@@ -79,17 +79,19 @@ class _SignUpState extends State<SignUp> {
       String identityType = _identityTypeController.text;
       String identityNumber = _identityNumberController.text;
 
-      if (identityNumber.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Identity Number field is required'),
-          backgroundColor: Colors.red,
-        ));
-      } else if (_identityTypeController.text == "") {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Identity Type is required'),
-          backgroundColor: Colors.red,
-        ));
-      } else if (firstName.isEmpty) {
+      // if (identityNumber.isEmpty) {
+      //   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      //     content: Text('Identity Number field is required'),
+      //     backgroundColor: Colors.red,
+      //   ));
+      // } else if (_identityTypeController.text == "") {
+      //   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      //     content: Text('Identity Type is required'),
+      //     backgroundColor: Colors.red,
+      //   ));
+      // } else
+
+        if (firstName.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('first name field is required'),
           backgroundColor: Colors.red,
@@ -119,12 +121,14 @@ class _SignUpState extends State<SignUp> {
           content: Text("Password is required"),
           backgroundColor: Colors.red,
         ));
-      } else if (authController.ListOfIdentityImgs.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text("Identity Images is required"),
-          backgroundColor: Colors.red,
-        ));
-      } else if (confirmPassword.isEmpty) {
+      }
+      // else if (authController.ListOfIdentityImgs.isEmpty) {
+      //   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      //     content: Text("Identity Images is required"),
+      //     backgroundColor: Colors.red,
+      //   ));
+      // }
+      else if (confirmPassword.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text("Confirm Password is required"),
           backgroundColor: Colors.red,
@@ -520,39 +524,59 @@ class _SignUpState extends State<SignUp> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              width: MediaQuery.of(context).size.width * .4,
-                              padding: EdgeInsets.symmetric(horizontal: 2),
-                              decoration: BoxDecoration(
-                                  color: Color(0xffFFFFFF),
-                                  borderRadius: BorderRadius.circular(5),
-                                  border: Border.all(
-                                      color: Theme.of(context).hintColor)),
-                              child: DropDownClass(
-                                  list: [
-                                    "passport",
-                                    "Driving License",
-                                    "Identity Card",
-                                    "Company id"
-                                  ],
-                                  hint: "Select Identity",
-                                  dropDownColor: Colors.white,
-                                  listener: (val) {
-                                    _identityTypeController.text = val;
-                                  }),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text("Optional",
+                                    style: rubikMedium.copyWith(
+                                        fontSize: 10,color: Colors.grey
+                                    )),
+                                SizedBox(height: 5),
+                                Container(
+                                  width: MediaQuery.of(context).size.width * .4,
+                                  padding: EdgeInsets.symmetric(horizontal: 2),
+                                  decoration: BoxDecoration(
+                                      color: Color(0xffFFFFFF),
+                                      borderRadius: BorderRadius.circular(5),
+                                      border: Border.all(
+                                          color: Theme.of(context).hintColor)),
+                                  child: DropDownClass(
+                                      list: [
+                                        "Passport",
+                                        "Driving License",
+                                        "Identity Card",
+                                        "Company ID"
+                                      ],
+                                      hint: "Select Identity",
+                                      dropDownColor: Colors.white,
+                                      listener: (val) {
+                                        _identityTypeController.text = val;
+                                      }),
+                                ),
+                              ],
                             ),
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width * .4,
-                              child: SignupTextField(
-                                isBorder: true,
-                                hintText: "Identity Number",
-                                textInputType: TextInputType.name,
-                                focusNode: _identityNumberFocus,
-                                nextNode: _addressFocus,
-                                isPhoneNumber: false,
-                                capitalization: TextCapitalization.words,
-                                controller: _identityNumberController,
-                              ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text("Optional",
+                                    style: rubikMedium.copyWith(
+                                        fontSize: 10,color: Colors.grey
+                                    )),
+                                SizedBox(height: 5),
+                                SizedBox(
+                                  width: MediaQuery.of(context).size.width * .4,
+                                  child: SignupTextField(
+                                    isBorder: true,
+                                    hintText: "Identity Number",
+                                    textInputType: TextInputType.name,
+                                    focusNode: _identityNumberFocus,
+                                    nextNode: _addressFocus,
+                                    isPhoneNumber: false,
+                                    capitalization: TextCapitalization.words,
+                                    controller: _identityNumberController,
+                                  ),
+                                ),
+                              ],
                             )
                           ],
                         ),

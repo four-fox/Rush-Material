@@ -70,8 +70,8 @@ class AuthRepo {
       "email": email,
       "password": password,
       "confirm_password": confirmPassword,
-      "identity_type": identityType,
-      "identity_number": identityNumber,
+    if(identityType != null)  "identity_type": identityType,
+      if(identityNumber != null)  "identity_number": identityNumber,
       "address": address
     });
 
